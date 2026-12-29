@@ -119,6 +119,10 @@ Example agent prompt:
 
 > Start the reverse_cx optimization challenge. Inspect the original gate list, propose an equivalent candidate, check it with the verifier, then report the best verified solution and compare its objective with the Qiskit baseline. Do not submit hardware jobs.
 
+### First blinded AI-agent pilot
+
+The [December 29 pilot](pilot/README.md) tested a separate AI agent on three new teaching circuits, with the Qiskit baseline withheld during candidate proposals. All three candidates passed the verifier: two matched the seeded Qiskit baseline and one improved on its logical depth and gate count. The recorded candidates and feedback can be replayed through MCP without a model API or quantum hardware. This is a tiny proof-of-workflow pilot, not a general benchmark.
+
 ## Optional IBM Quantum hardware access
 
 Create an IBM Quantum account and find your API key and, if needed, instance CRN using the [IBM Quantum documentation](https://quantum.cloud.ibm.com/docs/en/guides/initialize-account).
