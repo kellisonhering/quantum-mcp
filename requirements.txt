@@ -2,3 +2,5 @@
 mcp==1.27.0
 qiskit==2.4.0
 qiskit-ibm-runtime==0.46.1
+
+numpy==2.6.0

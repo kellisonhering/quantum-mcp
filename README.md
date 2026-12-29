@@ -11,6 +11,10 @@ A small Model Context Protocol (MCP) server that lets AI agents run introductory
 | `run_circuit` | Build and sample a named circuit locally, or explicitly submit to an IBM Quantum device. |
 | `get_job_status` | Check the status of a previously submitted hardware job. |
 | `get_job_result` | Retrieve measurement counts from a completed hardware job. |
+| `list_optimization_challenges` | Discover built-in circuit exercises, supported gates and limits. |
+| `start_optimization` | Freeze a reference circuit and create a bounded optimization task. |
+| `evaluate_optimization` | Verify and score an agent's proposed circuit against that reference. |
+| `get_optimization_state` | Return the best verified candidate and complete attempt history. |
 
 Supported circuit templates:
 
@@ -79,6 +83,42 @@ The ideal simulator returns counts containing only `000` and `111`, totaling 1,0
 
 Counts vary between runs. This is a classical simulation of quantum measurement probabilities, not a run on quantum hardware.
 
+## Verified AI-agent circuit optimization
+
+An MCP client can now iteratively propose shorter or shallower unitary circuits, while the server independently checks correctness. Inspired by the approach in [Automating quantum circuit optimization with AI agents](https://arxiv.org/abs/2610.31352) (Crichigno and Flammia, October 2026), this is a small, offline implementation of the proposal/evaluation pattern, not a replication of that paper's research results.
+
+1. Call `list_optimization_challenges` to discover the exercises and gate format.
+2. Call `start_optimization` with a challenge ID, or use `"custom"` with a user-supplied reference and qubit count. The server freezes the reference, stores its SHA-256 fingerprint and computes a seeded conventional compiler baseline (Qiskit level 3, U/CX basis, seed 42).
+3. An agent proposes a candidate using `evaluate_optimization`. It receives correctness feedback and objective measurements. A wrong candidate cannot receive a score or become the best solution.
+4. Repeat within the 12-attempt budget; call `get_optimization_state` to retrieve the original, best verified version, baseline and all attempts. State is held in the running process only; export the JSON if you need to retain it.
+
+The objective is lexicographic: minimize CX count first, then circuit depth, then total gate count. Each circuit uses only allowlisted gates; all two-qubit interactions must be expressed as CX, and rotation parameters are in radians. Up to five qubits and 128 gates are supported, with 32 task sessions per server process. The gate list is data, not executable source code.
+
+Unlike comparison of output histograms, the verifier compares the **entire unitary matrix** up to global phase at an absolute tolerance of 1e-9. This matters: a phase error can be invisible if you measure only one particular prepared state. The check is numerical, not a formal symbolic proof, and is deliberately bounded to small circuits because full-unitary verification scales exponentially.
+
+### Reproducible teaching demonstration
+
+Run:
+
+```sh
+python examples/run_optimization_demo.py
+```
+
+The script replays deliberately incorrect and known correct candidate circuits through a real MCP stdio client. The [recorded result](examples/optimization_demo.json) includes the reference hash, verification residuals and measurements for every attempt. The four examples are scripted teaching exercises, not an autonomous model benchmark or evidence of quantum advantage.
+
+| Challenge | Reference gates | Verified candidate gates | Qiskit baseline gates |
+| --- | ---: | ---: | ---: |
+| Redundant GHZ | 7 | 3 | 3 |
+| Reverse CNOT | 5 | 1 | 5 |
+| Redundant SWAP | 5 | 3 | 3 |
+| Rotation merge | 4 | 1 | 1 |
+
+All four proposed replacements passed full-unitary checks; all four incorrect identity proposals were rejected. The Qiskit baseline comparison is specific to the small circuits and pinned software versions, with no claim that this workflow generally outperforms Qiskit. Gate count and depth are logical proxies only, not measured hardware fidelity, latency or costs.
+
+Example agent prompt:
+
+> Start the reverse_cx optimization challenge. Inspect the original gate list, propose an equivalent candidate, check it with the verifier, then report the best verified solution and compare its objective with the Qiskit baseline. Do not submit hardware jobs.
+
 ## Optional IBM Quantum hardware access
 
 Create an IBM Quantum account and find your API key and, if needed, instance CRN using the [IBM Quantum documentation](https://quantum.cloud.ibm.com/docs/en/guides/initialize-account).
@@ -98,11 +138,11 @@ Hardware submission and retrieval paths are covered by mock tests. **No live IBM
 python -m unittest discover -s tests -v
 ```
 
-Tests cover Bell, GHZ and superposition measurement distributions, input validation, missing credentials, mocked hardware transpilation/submission and status/result retrieval, sanitized runtime errors, and an end-to-end MCP stdio connection. The tests do not require credentials or hardware quota.
+Tests cover Bell, GHZ and superposition measurement distributions, input validation, missing credentials, mocked hardware transpilation/submission and status/result retrieval, sanitized runtime errors, full-unitary verification (including global phase and false matches), fixed references, bounded attempts, independent task state, and end-to-end MCP stdio calls. The tests do not require credentials or hardware quota.
 
 ## Scope
 
-This is a focused experimental integration, not a general quantum-program compiler or a production gateway. The Python server, circuit templates and job tools derive from the original Agentics implementation. This standalone version updates the local simulator and IBM Runtime connection path, adds input checks, and includes reproducible tests.
+This is a focused experimental integration, not a general quantum-program compiler or a production gateway. The Python server, circuit templates and job tools derive from the original Agentics implementation. This standalone version updates the local simulator and IBM Runtime connection path, adds input checks and reproducible tests, and provides a verified circuit optimization harness. The optimization harness does not autonomously call a model; an external agent uses it through MCP.
 
 ## License
 

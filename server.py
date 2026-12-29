@@ -8,6 +8,9 @@ from qiskit.primitives import StatevectorSampler
 from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
 from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2 as Sampler
 
+from optimizer import OptimizationLab
+
+lab = OptimizationLab()
 mcp = FastMCP("quantum-mcp")
 SHOTS = 1024
 MAX_QUBITS = 5
@@ -146,6 +149,47 @@ def get_job_result(job_id: str) -> str:
         return _json({"job_id": job_id, "status": "DONE", "counts": counts})
     except Exception as exc:
         return _runtime_error(exc)
+
+
+@mcp.tool()
+def list_optimization_challenges() -> str:
+    """List fixed circuit optimization exercises, supported gates and scoring rules."""
+    return _json(lab.list_challenges())
+
+
+@mcp.tool()
+def start_optimization(challenge_id: str = "ghz_redundant",
+                       num_qubits: int | None = None,
+                       reference: list[dict] | None = None) -> str:
+    """Start an offline optimization task with a frozen reference and 12 attempts.
+
+    Use a listed challenge_id, or "custom" with num_qubits and a reference gate list.
+    Gate example: {"gate": "cx", "qubits": [0, 1]}. Rotation gates have a params list
+    in radians. The original circuit, objective and reference hash cannot be changed.
+    Returns the reference, fixed score order and independently verified Qiskit baseline.
+    """
+    return _json(lab.start(challenge_id, num_qubits, reference))
+
+
+@mcp.tool()
+def evaluate_optimization(task_id: str, candidate: list[dict]) -> str:
+    """Verify a proposed gate list against the task's full fixed reference unitary.
+
+    Only equivalent candidates receive a score. The best verified result is updated
+    only if CX count, then depth, then gate count improve (lexicographic order).
+    Invalid proposals consume an attempt. All evaluation is local and offline.
+    """
+    return _json(lab.evaluate(task_id, candidate))
+
+
+@mcp.tool()
+def get_optimization_state(task_id: str) -> str:
+    """Retrieve the original reference, best verified candidate, and attempt history.
+
+    Task state is in memory for the running MCP server; export this JSON to keep it.
+    This does not invoke IBM hardware.
+    """
+    return _json(lab.state(task_id))
 
 
 if __name__ == "__main__":
