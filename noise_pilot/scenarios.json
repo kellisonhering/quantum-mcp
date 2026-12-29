@@ -1,0 +1,92 @@
+{
+  "scenarios": [
+    {
+      "id": "noisy_direct_link",
+      "num_qubits": 3,
+      "reference": [
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            2
+          ]
+        }
+      ],
+      "noise": {
+        "single_gate_p": 0.001,
+        "default_cx_p": 0.006,
+        "cx_overrides": {
+          "0->2": 0.2
+        }
+      }
+    },
+    {
+      "id": "directional_noise",
+      "num_qubits": 2,
+      "reference": [
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            1
+          ]
+        }
+      ],
+      "noise": {
+        "single_gate_p": 0.001,
+        "default_cx_p": 0.006,
+        "cx_overrides": {
+          "0->1": 0.15
+        }
+      }
+    },
+    {
+      "id": "redundant_controls",
+      "num_qubits": 3,
+      "reference": [
+        {
+          "gate": "h",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            1
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            1,
+            2
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            2
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            2
+          ]
+        }
+      ],
+      "noise": {
+        "single_gate_p": 0.002,
+        "default_cx_p": 0.02,
+        "cx_overrides": {}
+      }
+    }
+  ],
+  "objective": "Maximize average gate fidelity under fixed noise; break ties by CX count, depth, total gates.",
+  "max_attempts": 8,
+  "scope": "Synthetic gate-local depolarizing channels; not real hardware."
+}

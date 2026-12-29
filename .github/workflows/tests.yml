@@ -16,3 +16,4 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
       - run: python pilot/run_pilot.py --replay pilot/pilot_result.json
+      - run: python noise_pilot/run_noise_pilot.py --replay noise_pilot/noise_result.json

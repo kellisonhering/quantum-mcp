@@ -10,3 +10,5 @@ data/
 .DS_Store
 
 /pilot/*.local.json
+
+/noise_pilot/*.local.json

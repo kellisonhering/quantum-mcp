@@ -9,8 +9,10 @@ from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
 from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2 as Sampler
 
 from optimizer import OptimizationLab
+from noise_lab import NoiseLab
 
 lab = OptimizationLab()
+noise_lab = NoiseLab()
 mcp = FastMCP("quantum-mcp")
 SHOTS = 1024
 MAX_QUBITS = 5
@@ -190,6 +192,38 @@ def get_optimization_state(task_id: str) -> str:
     This does not invoke IBM hardware.
     """
     return _json(lab.state(task_id))
+
+
+@mcp.tool()
+def list_noise_scenarios() -> str:
+    """List small synthetic noisy-device scenarios, gate error parameters and scoring rules."""
+    return _json(noise_lab.scenarios())
+
+
+@mcp.tool()
+def start_noise_optimization(scenario_id: str = "noisy_direct_link") -> str:
+    """Freeze a reference circuit and simulated noise profile for a bounded offline task.
+
+    Noise profiles are deliberately synthetic, not IBM hardware measurements.
+    Returns the reference, its simulated fidelity, and conventional Qiskit baseline.
+    """
+    return _json(noise_lab.start(scenario_id))
+
+
+@mcp.tool()
+def evaluate_noise_candidate(task_id: str, candidate: list[dict]) -> str:
+    """Check ideal full-unitary equivalence before scoring under the fixed synthetic noise.
+
+    Optimize average gate fidelity; ties favor lower CX count, depth, and gate count.
+    Even a longer circuit may be preferable if it avoids a noisy connection.
+    """
+    return _json(noise_lab.evaluate(task_id, candidate))
+
+
+@mcp.tool()
+def get_noise_optimization_state(task_id: str) -> str:
+    """Get the fixed reference/noise profile, best verified circuit and attempt history."""
+    return _json(noise_lab.state(task_id))
 
 
 if __name__ == "__main__":

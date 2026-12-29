@@ -1,0 +1,667 @@
+{
+  "protocol": "Blinded AI-agent proposal relay to actual MCP stdio noise tools",
+  "agent": "Independent ChatGPT agent",
+  "manifest_sha256": "01fe8df7ff8eec6ad0a94105c20a5e40da2beaee5b7d95b489eadacf7ef8042d",
+  "max_rounds": 2,
+  "baseline_hidden": true,
+  "simulation_only": true,
+  "rounds": [
+    {
+      "round": 1,
+      "candidates": {
+        "noisy_direct_link": [
+          {
+            "gate": "h",
+            "qubits": [
+              0
+            ]
+          },
+          {
+            "gate": "h",
+            "qubits": [
+              2
+            ]
+          },
+          {
+            "gate": "cx",
+            "qubits": [
+              2,
+              0
+            ]
+          },
+          {
+            "gate": "h",
+            "qubits": [
+              0
+            ]
+          },
+          {
+            "gate": "h",
+            "qubits": [
+              2
+            ]
+          }
+        ],
+        "directional_noise": [
+          {
+            "gate": "h",
+            "qubits": [
+              0
+            ]
+          },
+          {
+            "gate": "h",
+            "qubits": [
+              1
+            ]
+          },
+          {
+            "gate": "cx",
+            "qubits": [
+              1,
+              0
+            ]
+          },
+          {
+            "gate": "h",
+            "qubits": [
+              0
+            ]
+          },
+          {
+            "gate": "h",
+            "qubits": [
+              1
+            ]
+          }
+        ],
+        "redundant_controls": [
+          {
+            "gate": "h",
+            "qubits": [
+              0
+            ]
+          },
+          {
+            "gate": "cx",
+            "qubits": [
+              0,
+              1
+            ]
+          },
+          {
+            "gate": "cx",
+            "qubits": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "noisy_direct_link": {
+          "accepted": true,
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 3.3306690738754696e-16,
+            "process_fidelity": 0.9999999999999993,
+            "absolute_tolerance": 1e-09
+          },
+          "fidelity": {
+            "process_fidelity": 0.9913964772608093,
+            "average_gate_fidelity": 0.9923524242318305,
+            "average_gate_infidelity": 0.0076475757681695455
+          },
+          "metrics": {
+            "cx_count": 1,
+            "depth": 3,
+            "gate_count": 5
+          },
+          "updated_best": true,
+          "average_fidelity_change": 0.15901909089849786,
+          "best_fidelity": {
+            "process_fidelity": 0.9913964772608093,
+            "average_gate_fidelity": 0.9923524242318305,
+            "average_gate_infidelity": 0.0076475757681695455
+          },
+          "best_metrics": {
+            "cx_count": 1,
+            "depth": 3,
+            "gate_count": 5
+          }
+        },
+        "directional_noise": {
+          "accepted": true,
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 3.3306690738754696e-16,
+            "process_fidelity": 0.9999999999999993,
+            "absolute_tolerance": 1e-09
+          },
+          "fidelity": {
+            "process_fidelity": 0.9913964772608094,
+            "average_gate_fidelity": 0.9931171818086476,
+            "average_gate_infidelity": 0.006882818191352391
+          },
+          "metrics": {
+            "cx_count": 1,
+            "depth": 3,
+            "gate_count": 5
+          },
+          "updated_best": true,
+          "average_fidelity_change": 0.1056171818086481,
+          "best_fidelity": {
+            "process_fidelity": 0.9913964772608094,
+            "average_gate_fidelity": 0.9931171818086476,
+            "average_gate_infidelity": 0.006882818191352391
+          },
+          "best_metrics": {
+            "cx_count": 1,
+            "depth": 3,
+            "gate_count": 5
+          }
+        },
+        "redundant_controls": {
+          "accepted": true,
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 0.0,
+            "process_fidelity": 0.9999999999999998,
+            "absolute_tolerance": 1e-09
+          },
+          "fidelity": {
+            "process_fidelity": 0.9614138124999987,
+            "average_gate_fidelity": 0.9657011666666655,
+            "average_gate_infidelity": 0.0342988333333345
+          },
+          "metrics": {
+            "cx_count": 2,
+            "depth": 3,
+            "gate_count": 3
+          },
+          "updated_best": true,
+          "average_fidelity_change": 0.031709219079999906,
+          "best_fidelity": {
+            "process_fidelity": 0.9614138124999987,
+            "average_gate_fidelity": 0.9657011666666655,
+            "average_gate_infidelity": 0.0342988333333345
+          },
+          "best_metrics": {
+            "cx_count": 2,
+            "depth": 3,
+            "gate_count": 3
+          }
+        }
+      }
+    },
+    {
+      "round": 2,
+      "candidates": {},
+      "feedback": {}
+    }
+  ],
+  "tasks": [
+    {
+      "scenario_id": "noisy_direct_link",
+      "num_qubits": 3,
+      "reference": [
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            2
+          ]
+        }
+      ],
+      "reference_sha256": "d091a503fa9bab4e2701048a6955024df648c2689f7f8d1438035ef0150e8933",
+      "noise": {
+        "single_gate_p": 0.001,
+        "default_cx_p": 0.006,
+        "cx_overrides": {
+          "0->2": 0.2
+        }
+      },
+      "reference_metrics": {
+        "cx_count": 1,
+        "depth": 1,
+        "gate_count": 1
+      },
+      "reference_fidelity": {
+        "process_fidelity": 0.8124999999999991,
+        "average_gate_fidelity": 0.8333333333333326,
+        "average_gate_infidelity": 0.1666666666666674
+      },
+      "qiskit_baseline": {
+        "method": "Qiskit level 3, u/cx basis, seed 42, no noise-aware routing",
+        "verification": {
+          "equivalent": true,
+          "max_element_error": 0.0,
+          "process_fidelity": 1.0,
+          "absolute_tolerance": 1e-09
+        },
+        "metrics": {
+          "cx_count": 1,
+          "depth": 1,
+          "gate_count": 1
+        },
+        "fidelity": {
+          "process_fidelity": 0.8124999999999991,
+          "average_gate_fidelity": 0.8333333333333326,
+          "average_gate_infidelity": 0.1666666666666674
+        }
+      },
+      "best_candidate": [
+        {
+          "gate": "h",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            2
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            2,
+            0
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            2
+          ]
+        }
+      ],
+      "best_metrics": {
+        "cx_count": 1,
+        "depth": 3,
+        "gate_count": 5
+      },
+      "best_fidelity": {
+        "process_fidelity": 0.9913964772608093,
+        "average_gate_fidelity": 0.9923524242318305,
+        "average_gate_infidelity": 0.0076475757681695455
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "accepted": true,
+          "updated_best": true,
+          "candidate": [
+            {
+              "gate": "h",
+              "qubits": [
+                0
+              ]
+            },
+            {
+              "gate": "h",
+              "qubits": [
+                2
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                2,
+                0
+              ]
+            },
+            {
+              "gate": "h",
+              "qubits": [
+                0
+              ]
+            },
+            {
+              "gate": "h",
+              "qubits": [
+                2
+              ]
+            }
+          ],
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 3.3306690738754696e-16,
+            "process_fidelity": 0.9999999999999993,
+            "absolute_tolerance": 1e-09
+          },
+          "fidelity": {
+            "process_fidelity": 0.9913964772608093,
+            "average_gate_fidelity": 0.9923524242318305,
+            "average_gate_infidelity": 0.0076475757681695455
+          },
+          "metrics": {
+            "cx_count": 1,
+            "depth": 3,
+            "gate_count": 5
+          },
+          "average_fidelity_change": 0.15901909089849786
+        }
+      ],
+      "remaining_attempts": 7,
+      "objective": "Maximize average gate fidelity rounded to 12 decimals; tie-break CX count, depth, gates.",
+      "scope": "Deterministic synthetic depolarizing simulations, no hardware data."
+    },
+    {
+      "scenario_id": "directional_noise",
+      "num_qubits": 2,
+      "reference": [
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            1
+          ]
+        }
+      ],
+      "reference_sha256": "28e943fa3d3ceab9baec0004181db634b1665bd9158da9a6f87b2312f4f3c1a1",
+      "noise": {
+        "single_gate_p": 0.001,
+        "default_cx_p": 0.006,
+        "cx_overrides": {
+          "0->1": 0.15
+        }
+      },
+      "reference_metrics": {
+        "cx_count": 1,
+        "depth": 1,
+        "gate_count": 1
+      },
+      "reference_fidelity": {
+        "process_fidelity": 0.8593749999999993,
+        "average_gate_fidelity": 0.8874999999999995,
+        "average_gate_infidelity": 0.11250000000000049
+      },
+      "qiskit_baseline": {
+        "method": "Qiskit level 3, u/cx basis, seed 42, no noise-aware routing",
+        "verification": {
+          "equivalent": true,
+          "max_element_error": 0.0,
+          "process_fidelity": 1.0,
+          "absolute_tolerance": 1e-09
+        },
+        "metrics": {
+          "cx_count": 1,
+          "depth": 1,
+          "gate_count": 1
+        },
+        "fidelity": {
+          "process_fidelity": 0.8593749999999993,
+          "average_gate_fidelity": 0.8874999999999995,
+          "average_gate_infidelity": 0.11250000000000049
+        }
+      },
+      "best_candidate": [
+        {
+          "gate": "h",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            1
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            1,
+            0
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            1
+          ]
+        }
+      ],
+      "best_metrics": {
+        "cx_count": 1,
+        "depth": 3,
+        "gate_count": 5
+      },
+      "best_fidelity": {
+        "process_fidelity": 0.9913964772608094,
+        "average_gate_fidelity": 0.9931171818086476,
+        "average_gate_infidelity": 0.006882818191352391
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "accepted": true,
+          "updated_best": true,
+          "candidate": [
+            {
+              "gate": "h",
+              "qubits": [
+                0
+              ]
+            },
+            {
+              "gate": "h",
+              "qubits": [
+                1
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                0
+              ]
+            },
+            {
+              "gate": "h",
+              "qubits": [
+                0
+              ]
+            },
+            {
+              "gate": "h",
+              "qubits": [
+                1
+              ]
+            }
+          ],
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 3.3306690738754696e-16,
+            "process_fidelity": 0.9999999999999993,
+            "absolute_tolerance": 1e-09
+          },
+          "fidelity": {
+            "process_fidelity": 0.9913964772608094,
+            "average_gate_fidelity": 0.9931171818086476,
+            "average_gate_infidelity": 0.006882818191352391
+          },
+          "metrics": {
+            "cx_count": 1,
+            "depth": 3,
+            "gate_count": 5
+          },
+          "average_fidelity_change": 0.1056171818086481
+        }
+      ],
+      "remaining_attempts": 7,
+      "objective": "Maximize average gate fidelity rounded to 12 decimals; tie-break CX count, depth, gates.",
+      "scope": "Deterministic synthetic depolarizing simulations, no hardware data."
+    },
+    {
+      "scenario_id": "redundant_controls",
+      "num_qubits": 3,
+      "reference": [
+        {
+          "gate": "h",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            1
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            1,
+            2
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            2
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            2
+          ]
+        }
+      ],
+      "reference_sha256": "575046dcbc5ba2040170e55a0371bb61eb9f787710582610cc58598912c713d6",
+      "noise": {
+        "single_gate_p": 0.002,
+        "default_cx_p": 0.02,
+        "cx_overrides": {}
+      },
+      "reference_metrics": {
+        "cx_count": 4,
+        "depth": 5,
+        "gate_count": 5
+      },
+      "reference_fidelity": {
+        "process_fidelity": 0.9257409410349988,
+        "average_gate_fidelity": 0.9339919475866656,
+        "average_gate_infidelity": 0.0660080524133344
+      },
+      "qiskit_baseline": {
+        "method": "Qiskit level 3, u/cx basis, seed 42, no noise-aware routing",
+        "verification": {
+          "equivalent": true,
+          "max_element_error": 1.1916648594468846e-16,
+          "process_fidelity": 0.9999999999999998,
+          "absolute_tolerance": 1e-09
+        },
+        "metrics": {
+          "cx_count": 2,
+          "depth": 3,
+          "gate_count": 3
+        },
+        "fidelity": {
+          "process_fidelity": 0.9614138124999989,
+          "average_gate_fidelity": 0.9657011666666657,
+          "average_gate_infidelity": 0.03429883333333428
+        }
+      },
+      "best_candidate": [
+        {
+          "gate": "h",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            1
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            1,
+            2
+          ]
+        }
+      ],
+      "best_metrics": {
+        "cx_count": 2,
+        "depth": 3,
+        "gate_count": 3
+      },
+      "best_fidelity": {
+        "process_fidelity": 0.9614138124999987,
+        "average_gate_fidelity": 0.9657011666666655,
+        "average_gate_infidelity": 0.0342988333333345
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "accepted": true,
+          "updated_best": true,
+          "candidate": [
+            {
+              "gate": "h",
+              "qubits": [
+                0
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                0,
+                1
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                2
+              ]
+            }
+          ],
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 0.0,
+            "process_fidelity": 0.9999999999999998,
+            "absolute_tolerance": 1e-09
+          },
+          "fidelity": {
+            "process_fidelity": 0.9614138124999987,
+            "average_gate_fidelity": 0.9657011666666655,
+            "average_gate_infidelity": 0.0342988333333345
+          },
+          "metrics": {
+            "cx_count": 2,
+            "depth": 3,
+            "gate_count": 3
+          },
+          "average_fidelity_change": 0.031709219079999906
+        }
+      ],
+      "remaining_attempts": 7,
+      "objective": "Maximize average gate fidelity rounded to 12 decimals; tie-break CX count, depth, gates.",
+      "scope": "Deterministic synthetic depolarizing simulations, no hardware data."
+    }
+  ]
+}

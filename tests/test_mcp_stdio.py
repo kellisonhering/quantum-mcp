@@ -24,7 +24,9 @@ class MCPProtocolTests(unittest.TestCase):
                     self.assertEqual({t.name for t in tools.tools},
                                      {"run_circuit", "get_job_status", "get_job_result",
                                       "list_optimization_challenges", "start_optimization",
-                                      "evaluate_optimization", "get_optimization_state"})
+                                      "evaluate_optimization", "get_optimization_state",
+                                      "list_noise_scenarios", "start_noise_optimization",
+                                      "evaluate_noise_candidate", "get_noise_optimization_state"})
                     reply = await session.call_tool("run_circuit", {"description": "GHZ", "num_qubits": 3})
                     self.assertFalse(reply.isError)
                     content = json.loads(reply.content[0].text)
@@ -44,6 +46,18 @@ class MCPProtocolTests(unittest.TestCase):
                     self.assertFalse(json.loads(invalid.content[0].text)["accepted"])
                     record = await session.call_tool("get_optimization_state", {"task_id": state["task_id"]})
                     self.assertEqual(json.loads(record.content[0].text)["best_candidate"], candidate)
+                    scenarios = await session.call_tool("list_noise_scenarios", {})
+                    self.assertFalse(scenarios.isError)
+                    noise_start = await session.call_tool("start_noise_optimization", {"scenario_id":"noisy_direct_link"})
+                    noise_state = json.loads(noise_start.content[0].text)
+                    bridge = [{"gate":"cx","qubits": qs} for qs in ([0,1],[1,2],[0,1],[1,2])]
+                    scored = await session.call_tool("evaluate_noise_candidate", {
+                        "task_id": noise_state["task_id"], "candidate": bridge})
+                    accepted = json.loads(scored.content[0].text)
+                    self.assertTrue(accepted["accepted"])
+                    self.assertGreater(accepted["average_fidelity_change"], .1)
+                    noise_final = await session.call_tool("get_noise_optimization_state", {"task_id":noise_state["task_id"]})
+                    self.assertEqual(json.loads(noise_final.content[0].text)["best_candidate"], bridge)
                     for name in ("get_job_status", "get_job_result"):
                         reply = await session.call_tool(name, {"job_id": "demo"})
                         self.assertIn("error", json.loads(reply.content[0].text))

@@ -15,6 +15,10 @@ A small Model Context Protocol (MCP) server that lets AI agents run introductory
 | `start_optimization` | Freeze a reference circuit and create a bounded optimization task. |
 | `evaluate_optimization` | Verify and score an agent's proposed circuit against that reference. |
 | `get_optimization_state` | Return the best verified candidate and complete attempt history. |
+| `list_noise_scenarios` | Discover teaching scenarios with fixed synthetic gate noise. |
+| `start_noise_optimization` | Freeze a reference circuit and a synthetic noise profile. |
+| `evaluate_noise_candidate` | Check full-unitary equivalence, then simulate noisy execution and score fidelity. |
+| `get_noise_optimization_state` | Return the reference, best verified noisy candidate, fidelity and attempt history. |
 
 Supported circuit templates:
 
@@ -123,6 +127,16 @@ Example agent prompt:
 
 The [December 29 pilot](pilot/README.md) tested a separate AI agent on three new teaching circuits, with the Qiskit baseline withheld during candidate proposals. All three candidates passed the verifier: two matched the seeded Qiskit baseline and one improved on its logical depth and gate count. The recorded candidates and feedback can be replayed through MCP without a model API or quantum hardware. This is a tiny proof-of-workflow pilot, not a general benchmark.
 
+## Noise-aware optimization
+
+Shorter does not necessarily mean more reliable. Quantum MCP also exposes fixed synthetic device profiles to the external AI agent: a single-qubit depolarizing parameter and direction-specific two-qubit (CX) parameters. An agent can test whether an equivalent circuit that avoids an unreliable connection is better, even if it uses more gates.
+
+Start with `list_noise_scenarios`, then `start_noise_optimization`, submit candidates with `evaluate_noise_candidate`, and retrieve the record with `get_noise_optimization_state`. As before, incorrect ideal circuits get no score. The objective is to maximize average gate fidelity (rounded to 12 decimals), with CX count, depth and gate count as tie-breakers.
+
+The simulator uses exact density-matrix evolution within floating-point precision for at most three system qubits and a noiseless entangled reference register. It applies an independent depolarizing channel after each ideal gate, compares the resulting normalized Choi state to the ideal one and converts process fidelity to average gate fidelity. See [Qiskit's quantum information reference](https://quantum.cloud.ibm.com/docs/en/api/qiskit/quantum_info) for definitions. This is a synthetic demonstration, not calibrated device noise or measured hardware reliability. The fixed teaching scenarios deliberately exaggerate different error risks to show the tradeoff. No real hardware or model API is called by the simulator. No claims of physical error correction, hardware performance, or quantum advantage are made.
+
+The [synthetic noise-aware trial](noise_pilot/README.md) recorded three independently verified AI proposals. In two deliberately noisy scenarios, longer but equivalent circuits avoided high-error directions and improved modeled average gate fidelity from 83.33% to 99.24% and 88.75% to 99.31%, respectively. A third matched the conventional compiler by removing redundant operations. Reproducible replay is local; these are not measured hardware error reductions.
+
 ## Optional IBM Quantum hardware access
 
 Create an IBM Quantum account and find your API key and, if needed, instance CRN using the [IBM Quantum documentation](https://quantum.cloud.ibm.com/docs/en/guides/initialize-account).
@@ -142,11 +156,11 @@ Hardware submission and retrieval paths are covered by mock tests. **No live IBM
 python -m unittest discover -s tests -v
 ```
 
-Tests cover Bell, GHZ and superposition measurement distributions, input validation, missing credentials, mocked hardware transpilation/submission and status/result retrieval, sanitized runtime errors, full-unitary verification (including global phase and false matches), fixed references, bounded attempts, independent task state, and end-to-end MCP stdio calls. The tests do not require credentials or hardware quota.
+Tests cover Bell, GHZ and superposition measurement distributions, input validation, missing credentials, mocked hardware transpilation/submission and status/result retrieval, sanitized runtime errors, full-unitary verification (including global phase and false matches), fixed references, bounded attempts, independent task state, noise channels checked against analytic fidelities, rejection of incorrect noisy candidates, and end-to-end MCP stdio calls. The tests do not require credentials or hardware quota.
 
 ## Scope
 
-This is a focused experimental integration, not a general quantum-program compiler or a production gateway. The Python server, circuit templates and job tools derive from the original Agentics implementation. This standalone version updates the local simulator and IBM Runtime connection path, adds input checks and reproducible tests, and provides a verified circuit optimization harness. The optimization harness does not autonomously call a model; an external agent uses it through MCP.
+This is a focused experimental integration, not a general quantum-program compiler or a production gateway. The Python server, circuit templates and job tools derive from the original Agentics implementation. This standalone version updates the local simulator and IBM Runtime connection path, adds input checks and reproducible tests, and provides a verified circuit optimization harness. The optimization and noise harnesses do not autonomously call a model; an external agent uses them through MCP.
 
 ## License
 
