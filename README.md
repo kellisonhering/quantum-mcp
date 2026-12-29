@@ -2,7 +2,7 @@
 
 A small Model Context Protocol (MCP) server that lets AI agents run introductory quantum circuits, inspect their measurement counts, and submit or retrieve jobs on IBM Quantum hardware.
 
-Originally built as part of [Agentics](https://github.com/kellisonhering/agentics_app/tree/main/quantum-mcp), a SwiftUI AI-agent client. This repository separates the Python server so it can be used with any MCP client supporting stdio, without installing Agentics.
+**Originally developed in April 2026.** The server first appears in [the April 22, 2026 Agentics commit](https://github.com/kellisonhering/agentics_app/commit/9c11ba6388d13109f65f2570c009bf3a2676e232) (US Central time). It was originally part of [Agentics](https://github.com/kellisonhering/agentics_app/tree/main/quantum-mcp), a SwiftUI AI-agent client. Extracted into this standalone repository on December 29, 2026, so it can be used with any MCP client supporting stdio, without installing Agentics.
 
 ## Tools
 
