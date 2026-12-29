@@ -1,3 +1,4 @@
-mcp[cli]
-qiskit
-qiskit-ibm-runtime
+# Versions verified with the standalone smoke tests.
+mcp==1.27.0
+qiskit==2.4.0
+qiskit-ibm-runtime==0.46.1

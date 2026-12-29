@@ -1,149 +1,151 @@
-import os
+"""Standalone stdio MCP server for introductory quantum experiments."""
 import json
+import os
+
 from mcp.server.fastmcp import FastMCP
 from qiskit import QuantumCircuit
+from qiskit.primitives import StatevectorSampler
+from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
 from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2 as Sampler
-from qiskit_ibm_runtime.fake_provider import FakeManilaV2
 
 mcp = FastMCP("quantum-mcp")
+SHOTS = 1024
+MAX_QUBITS = 5
 
-IBM_TOKEN = os.environ.get("IBM_QUANTUM_TOKEN")
 
 def _get_service():
-    if IBM_TOKEN:
-        return QiskitRuntimeService(channel="ibm_quantum", token=IBM_TOKEN)
-    return None
+    token = os.environ.get("IBM_QUANTUM_TOKEN")
+    if not token:
+        return None
+    options = {"channel": "ibm_quantum_platform", "token": token}
+    instance = os.environ.get("IBM_QUANTUM_INSTANCE")
+    if instance:
+        options["instance"] = instance
+    return QiskitRuntimeService(**options)
 
 
 def _build_circuit(description: str, num_qubits: int) -> QuantumCircuit:
     """Build a named circuit from a plain-English description."""
+    if not 1 <= num_qubits <= MAX_QUBITS:
+        raise ValueError(f"num_qubits must be between 1 and {MAX_QUBITS}.")
     desc = description.lower()
-    qc = QuantumCircuit(num_qubits, num_qubits)
-
+    qc = QuantumCircuit(num_qubits)
     if "ghz" in desc:
+        if num_qubits < 2:
+            raise ValueError("GHZ requires at least two qubits.")
         qc.h(0)
         for i in range(num_qubits - 1):
             qc.cx(i, i + 1)
     elif "bell" in desc:
+        if num_qubits != 2:
+            raise ValueError("A Bell pair requires exactly two qubits.")
         qc.h(0)
         qc.cx(0, 1)
     elif "superposition" in desc:
         for i in range(num_qubits):
             qc.h(i)
     else:
-        # Default: put every qubit in superposition
-        for i in range(num_qubits):
-            qc.h(i)
-
+        raise ValueError("Supported circuit names are GHZ, Bell pair and superposition.")
     qc.measure_all()
     return qc
 
 
+def _json(data):
+    return json.dumps(data, indent=2)
+
+
+def _missing_token():
+    return _json({"error": "IBM_QUANTUM_TOKEN environment variable not set."})
+
+
+def _status(job):
+    status = job.status()
+    return getattr(status, "name", str(status)).upper().removeprefix("JOBSTATUS.")
+
+
+def _runtime_error(exc):
+    # External exceptions can include account details. Keep them out of MCP output.
+    return _json({"error": f"IBM Quantum request failed ({type(exc).__name__}). "
+                  "Check credentials, instance access, quota and connectivity."})
+
+
 @mcp.tool()
 def run_circuit(description: str, num_qubits: int = 2, use_simulator: bool = True) -> str:
-    """
-    Build and run a quantum circuit on IBM Quantum.
+    """Run a GHZ, Bell pair or superposition circuit with 1024 shots.
 
-    Args:
-        description: Plain-English circuit name, e.g. "GHZ state", "Bell pair", "superposition"
-        num_qubits: Number of qubits (default 2, max 5 for free tier)
-        use_simulator: If True (default), run on a local simulator — no IBM account needed.
-                       Set to False to submit to a real IBM Quantum device.
-
-    Returns:
-        JSON string with job_id and initial status, or full results if using simulator.
+    Set num_qubits from 1 to 5 (Bell: exactly 2; GHZ: at least 2).
+    Default use_simulator=True samples an ideal local statevector without an IBM
+    account. Set False only when the user explicitly wants a hardware submission;
+    this consumes IBM Quantum quota and may incur charges.
+    Returns JSON with measurement counts or a hardware job ID and status.
     """
-    qc = _build_circuit(description, num_qubits)
+    try:
+        qc = _build_circuit(description, num_qubits)
+    except ValueError as exc:
+        return _json({"error": str(exc)})
 
     if use_simulator:
-        backend = FakeManilaV2()
-        sampler = Sampler(backend)
-        job = sampler.run([qc], shots=1024)
-        result = job.result()
-        counts = result[0].data.meas.get_counts()
-        return json.dumps({
+        result = StatevectorSampler().run([qc], shots=SHOTS).result()
+        return _json({
             "mode": "simulator",
             "description": description,
             "num_qubits": num_qubits,
-            "shots": 1024,
-            "counts": counts,
-            "message": "Simulation complete. These are the measurement outcomes across 1024 shots."
-        }, indent=2)
+            "shots": SHOTS,
+            "counts": result[0].data.meas.get_counts(),
+            "message": "Ideal local simulation complete (no device noise).",
+        })
 
-    # Real IBM Quantum device
-    service = _get_service()
-    if service is None:
-        return json.dumps({"error": "IBM_QUANTUM_TOKEN environment variable not set."})
-
-    backend = service.least_busy(operational=True, simulator=False)
-    sampler = Sampler(backend)
-    job = sampler.run([qc], shots=1024)
-    return json.dumps({
-        "mode": "real_device",
-        "job_id": job.job_id(),
-        "backend": backend.name,
-        "status": "QUEUED",
-        "message": "Job submitted. Use get_job_status and get_job_result with the job_id."
-    }, indent=2)
+    try:
+        service = _get_service()
+        if service is None:
+            return _missing_token()
+        backend = service.least_busy(operational=True, simulator=False,
+                                     min_num_qubits=num_qubits)
+        isa_circuit = generate_preset_pass_manager(
+            backend=backend, optimization_level=1
+        ).run(qc)
+        job = Sampler(mode=backend).run([isa_circuit], shots=SHOTS)
+        return _json({
+            "mode": "real_device",
+            "job_id": job.job_id(),
+            "backend": backend.name,
+            "status": "SUBMITTED",
+            "message": "Job submitted. Use get_job_status and get_job_result with the job_id.",
+        })
+    except Exception as exc:
+        return _runtime_error(exc)
 
 
 @mcp.tool()
 def get_job_status(job_id: str) -> str:
-    """
-    Check the status of a previously submitted IBM Quantum job.
-
-    Args:
-        job_id: The job ID returned by run_circuit
-
-    Returns:
-        JSON string with current job status (QUEUED, RUNNING, DONE, ERROR, CANCELLED)
-    """
-    service = _get_service()
-    if service is None:
-        return json.dumps({"error": "IBM_QUANTUM_TOKEN environment variable not set."})
-
-    job = service.job(job_id)
-    return json.dumps({
-        "job_id": job_id,
-        "status": str(job.status()),
-        "backend": job.backend().name
-    }, indent=2)
+    """Check the current status of a previously submitted IBM Quantum job."""
+    try:
+        service = _get_service()
+        if service is None:
+            return _missing_token()
+        job = service.job(job_id)
+        return _json({"job_id": job_id, "status": _status(job),
+                      "backend": job.backend().name})
+    except Exception as exc:
+        return _runtime_error(exc)
 
 
 @mcp.tool()
 def get_job_result(job_id: str) -> str:
-    """
-    Retrieve the results of a completed IBM Quantum job.
-
-    Args:
-        job_id: The job ID returned by run_circuit
-
-    Returns:
-        JSON string with measurement counts — how many times each qubit pattern was observed.
-        For example {"00": 512, "11": 512} means the qubits were entangled (a Bell pair).
-    """
-    service = _get_service()
-    if service is None:
-        return json.dumps({"error": "IBM_QUANTUM_TOKEN environment variable not set."})
-
-    job = service.job(job_id)
-    status = str(job.status())
-
-    if status != "DONE":
-        return json.dumps({
-            "job_id": job_id,
-            "status": status,
-            "message": "Job is not done yet. Check back with get_job_status."
-        }, indent=2)
-
-    result = job.result()
-    counts = result[0].data.meas.get_counts()
-    return json.dumps({
-        "job_id": job_id,
-        "status": "DONE",
-        "counts": counts,
-        "message": "These are the measurement outcomes. Each key is a qubit pattern, each value is how many times it appeared."
-    }, indent=2)
+    """Retrieve measurement counts for a completed IBM Quantum job without resubmitting it."""
+    try:
+        service = _get_service()
+        if service is None:
+            return _missing_token()
+        job = service.job(job_id)
+        status = _status(job)
+        if status != "DONE":
+            return _json({"job_id": job_id, "status": status,
+                          "message": "No completed result available. Check job status."})
+        counts = job.result()[0].data.meas.get_counts()
+        return _json({"job_id": job_id, "status": "DONE", "counts": counts})
+    except Exception as exc:
+        return _runtime_error(exc)
 
 
 if __name__ == "__main__":
