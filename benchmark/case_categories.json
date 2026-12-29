@@ -1,0 +1,14 @@
+{
+  "benchmark-01": "inserted_identity",
+  "benchmark-02": "inserted_identity",
+  "benchmark-03": "inserted_identity",
+  "benchmark-04": "inserted_identity",
+  "benchmark-05": "structured_algebra",
+  "benchmark-06": "structured_algebra",
+  "benchmark-07": "structured_algebra",
+  "benchmark-08": "structured_algebra",
+  "benchmark-09": "unmodified_random",
+  "benchmark-10": "unmodified_random",
+  "benchmark-11": "unmodified_random",
+  "benchmark-12": "unmodified_random"
+}

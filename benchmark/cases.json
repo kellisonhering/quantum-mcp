@@ -1,0 +1,803 @@
+[
+  {
+    "id": "benchmark-01",
+    "num_qubits": 3,
+    "reference": [
+      {
+        "gate": "s",
+        "qubits": [
+          1
+        ]
+      },
+      {
+        "gate": "z",
+        "qubits": [
+          2
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          0,
+          1
+        ]
+      },
+      {
+        "gate": "h",
+        "qubits": [
+          2
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          0,
+          1
+        ]
+      },
+      {
+        "gate": "rz",
+        "qubits": [
+          2
+        ],
+        "params": [
+          -0.7853981633974483
+        ]
+      },
+      {
+        "gate": "z",
+        "qubits": [
+          2
+        ]
+      },
+      {
+        "gate": "z",
+        "qubits": [
+          2
+        ]
+      },
+      {
+        "gate": "rz",
+        "qubits": [
+          2
+        ],
+        "params": [
+          0.7853981633974483
+        ]
+      },
+      {
+        "gate": "x",
+        "qubits": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "benchmark-02",
+    "num_qubits": 4,
+    "reference": [
+      {
+        "gate": "cx",
+        "qubits": [
+          2,
+          3
+        ]
+      },
+      {
+        "gate": "x",
+        "qubits": [
+          0
+        ]
+      },
+      {
+        "gate": "rz",
+        "qubits": [
+          3
+        ],
+        "params": [
+          -0.7853981633974483
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          2,
+          3
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          2,
+          3
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          0,
+          3
+        ]
+      },
+      {
+        "gate": "t",
+        "qubits": [
+          1
+        ]
+      },
+      {
+        "gate": "tdg",
+        "qubits": [
+          1
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          0,
+          1
+        ]
+      },
+      {
+        "gate": "t",
+        "qubits": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "benchmark-03",
+    "num_qubits": 5,
+    "reference": [
+      {
+        "gate": "cx",
+        "qubits": [
+          1,
+          3
+        ]
+      },
+      {
+        "gate": "x",
+        "qubits": [
+          2
+        ]
+      },
+      {
+        "gate": "h",
+        "qubits": [
+          2
+        ]
+      },
+      {
+        "gate": "h",
+        "qubits": [
+          2
+        ]
+      },
+      {
+        "gate": "z",
+        "qubits": [
+          1
+        ]
+      },
+      {
+        "gate": "x",
+        "qubits": [
+          0
+        ]
+      },
+      {
+        "gate": "rz",
+        "qubits": [
+          2
+        ],
+        "params": [
+          0.7853981633974483
+        ]
+      },
+      {
+        "gate": "rz",
+        "qubits": [
+          2
+        ],
+        "params": [
+          -0.7853981633974483
+        ]
+      },
+      {
+        "gate": "z",
+        "qubits": [
+          4
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          4,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "benchmark-04",
+    "num_qubits": 3,
+    "reference": [
+      {
+        "gate": "z",
+        "qubits": [
+          2
+        ]
+      },
+      {
+        "gate": "z",
+        "qubits": [
+          2
+        ]
+      },
+      {
+        "gate": "t",
+        "qubits": [
+          1
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          1,
+          2
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          0,
+          1
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          0,
+          1
+        ]
+      },
+      {
+        "gate": "x",
+        "qubits": [
+          2
+        ]
+      },
+      {
+        "gate": "s",
+        "qubits": [
+          2
+        ]
+      },
+      {
+        "gate": "h",
+        "qubits": [
+          2
+        ]
+      },
+      {
+        "gate": "z",
+        "qubits": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "benchmark-05",
+    "num_qubits": 4,
+    "reference": [
+      {
+        "gate": "h",
+        "qubits": [
+          1
+        ]
+      },
+      {
+        "gate": "h",
+        "qubits": [
+          0
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          1,
+          0
+        ]
+      },
+      {
+        "gate": "h",
+        "qubits": [
+          1
+        ]
+      },
+      {
+        "gate": "h",
+        "qubits": [
+          0
+        ]
+      },
+      {
+        "gate": "rz",
+        "qubits": [
+          2
+        ],
+        "params": [
+          0.7853981633974483
+        ]
+      },
+      {
+        "gate": "rz",
+        "qubits": [
+          2
+        ],
+        "params": [
+          0.7853981633974483
+        ]
+      }
+    ]
+  },
+  {
+    "id": "benchmark-06",
+    "num_qubits": 5,
+    "reference": [
+      {
+        "gate": "cx",
+        "qubits": [
+          0,
+          3
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          0,
+          2
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          0,
+          3
+        ]
+      },
+      {
+        "gate": "rz",
+        "qubits": [
+          2
+        ],
+        "params": [
+          1.5707963267948966
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          0,
+          2
+        ]
+      },
+      {
+        "gate": "z",
+        "qubits": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "benchmark-07",
+    "num_qubits": 3,
+    "reference": [
+      {
+        "gate": "cx",
+        "qubits": [
+          1,
+          0
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          0,
+          2
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          1,
+          0
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          0,
+          2
+        ]
+      },
+      {
+        "gate": "h",
+        "qubits": [
+          0
+        ]
+      },
+      {
+        "gate": "h",
+        "qubits": [
+          0
+        ]
+      },
+      {
+        "gate": "t",
+        "qubits": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "benchmark-08",
+    "num_qubits": 4,
+    "reference": [
+      {
+        "gate": "h",
+        "qubits": [
+          0
+        ]
+      },
+      {
+        "gate": "z",
+        "qubits": [
+          0
+        ]
+      },
+      {
+        "gate": "h",
+        "qubits": [
+          0
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          2,
+          1
+        ]
+      },
+      {
+        "gate": "rz",
+        "qubits": [
+          2
+        ],
+        "params": [
+          0.7853981633974483
+        ]
+      },
+      {
+        "gate": "rz",
+        "qubits": [
+          2
+        ],
+        "params": [
+          -0.7853981633974483
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          2,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "benchmark-09",
+    "num_qubits": 5,
+    "reference": [
+      {
+        "gate": "cx",
+        "qubits": [
+          1,
+          3
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          1,
+          2
+        ]
+      },
+      {
+        "gate": "rz",
+        "qubits": [
+          3
+        ],
+        "params": [
+          -0.7853981633974483
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          1,
+          2
+        ]
+      },
+      {
+        "gate": "rz",
+        "qubits": [
+          3
+        ],
+        "params": [
+          1.5707963267948966
+        ]
+      },
+      {
+        "gate": "h",
+        "qubits": [
+          4
+        ]
+      },
+      {
+        "gate": "h",
+        "qubits": [
+          4
+        ]
+      },
+      {
+        "gate": "z",
+        "qubits": [
+          0
+        ]
+      },
+      {
+        "gate": "rz",
+        "qubits": [
+          4
+        ],
+        "params": [
+          0.7853981633974483
+        ]
+      },
+      {
+        "gate": "z",
+        "qubits": [
+          3
+        ]
+      },
+      {
+        "gate": "rz",
+        "qubits": [
+          3
+        ],
+        "params": [
+          -0.7853981633974483
+        ]
+      }
+    ]
+  },
+  {
+    "id": "benchmark-10",
+    "num_qubits": 3,
+    "reference": [
+      {
+        "gate": "cx",
+        "qubits": [
+          0,
+          1
+        ]
+      },
+      {
+        "gate": "x",
+        "qubits": [
+          0
+        ]
+      },
+      {
+        "gate": "s",
+        "qubits": [
+          1
+        ]
+      },
+      {
+        "gate": "t",
+        "qubits": [
+          1
+        ]
+      },
+      {
+        "gate": "h",
+        "qubits": [
+          1
+        ]
+      },
+      {
+        "gate": "t",
+        "qubits": [
+          0
+        ]
+      },
+      {
+        "gate": "s",
+        "qubits": [
+          2
+        ]
+      },
+      {
+        "gate": "t",
+        "qubits": [
+          0
+        ]
+      },
+      {
+        "gate": "h",
+        "qubits": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "benchmark-11",
+    "num_qubits": 4,
+    "reference": [
+      {
+        "gate": "rz",
+        "qubits": [
+          2
+        ],
+        "params": [
+          -0.7853981633974483
+        ]
+      },
+      {
+        "gate": "x",
+        "qubits": [
+          0
+        ]
+      },
+      {
+        "gate": "x",
+        "qubits": [
+          0
+        ]
+      },
+      {
+        "gate": "x",
+        "qubits": [
+          2
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          2,
+          0
+        ]
+      },
+      {
+        "gate": "h",
+        "qubits": [
+          0
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          0,
+          2
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          0,
+          2
+        ]
+      },
+      {
+        "gate": "h",
+        "qubits": [
+          1
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "benchmark-12",
+    "num_qubits": 5,
+    "reference": [
+      {
+        "gate": "z",
+        "qubits": [
+          1
+        ]
+      },
+      {
+        "gate": "x",
+        "qubits": [
+          3
+        ]
+      },
+      {
+        "gate": "z",
+        "qubits": [
+          3
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          4,
+          1
+        ]
+      },
+      {
+        "gate": "x",
+        "qubits": [
+          0
+        ]
+      },
+      {
+        "gate": "h",
+        "qubits": [
+          0
+        ]
+      },
+      {
+        "gate": "x",
+        "qubits": [
+          4
+        ]
+      },
+      {
+        "gate": "rz",
+        "qubits": [
+          4
+        ],
+        "params": [
+          -0.7853981633974483
+        ]
+      },
+      {
+        "gate": "z",
+        "qubits": [
+          1
+        ]
+      },
+      {
+        "gate": "cx",
+        "qubits": [
+          4,
+          2
+        ]
+      },
+      {
+        "gate": "t",
+        "qubits": [
+          1
+        ]
+      }
+    ]
+  }
+]

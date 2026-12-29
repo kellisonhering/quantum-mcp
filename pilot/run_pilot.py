@@ -20,8 +20,8 @@ CASES = HERE / "cases.json"
 ROUNDS = 2
 
 
-async def run(output, replay=None):
-    raw = CASES.read_bytes()
+async def run(output, replay=None, cases_path=CASES, rounds_limit=ROUNDS):
+    raw = cases_path.read_bytes()
     cases = json.loads(raw)
     params = StdioServerParameters(
         command=sys.executable, args=[str(HERE.parent / "server.py")],
@@ -30,7 +30,7 @@ async def run(output, replay=None):
     report = {"protocol": "Blinded reference-only AI-agent pilot via human/agent relay to real MCP stdio",
               "agent": "Independent ChatGPT agent (model not independently disclosed)" if replay is None else "Replay of recorded candidate proposals",
               "cases_sha256": hashlib.sha256(raw).hexdigest(),
-              "max_rounds": ROUNDS, "baseline_hidden_during_attempts": True,
+              "max_rounds": rounds_limit, "baseline_hidden_during_attempts": True,
               "no_hardware": True, "rounds": [], "tasks": []}
     async with stdio_client(params) as (read, write):
         async with ClientSession(read, write) as session:
@@ -50,9 +50,9 @@ async def run(output, replay=None):
                 if "error" in state:
                     raise RuntimeError(state["error"])
                 tasks[case["id"]] = state["task_id"]
-            print("PILOT_READY " + json.dumps({"cases": cases, "attempts_per_case": ROUNDS}), flush=True)
+            print("PILOT_READY " + json.dumps({"cases": cases, "attempts_per_case": rounds_limit}), flush=True)
 
-            for round_id in range(1, ROUNDS+1):
+            for round_id in range(1, rounds_limit+1):
                 line = (await asyncio.to_thread(sys.stdin.readline) if replay is None
                         else json.dumps(replay[round_id - 1]["submitted_candidates"])
                         if round_id <= len(replay) else "STOP")
@@ -84,15 +84,18 @@ async def run(output, replay=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cases", type=Path, default=CASES)
+    parser.add_argument("--rounds", type=int, choices=[1,2], default=ROUNDS)
     parser.add_argument("--replay", type=Path,
                         help="Replay the submitted candidates from an existing JSON report.")
     parser.add_argument("--output", type=Path, default=HERE / "pilot_result.local.json",
                         help="Output report path (default: untracked local result).")
     args = parser.parse_args()
     recorded = json.loads(args.replay.read_text()) if args.replay else None
-    if recorded and recorded["cases_sha256"] != hashlib.sha256(CASES.read_bytes()).hexdigest():
+    if recorded and recorded["cases_sha256"] != hashlib.sha256(args.cases.read_bytes()).hexdigest():
         raise ValueError("Case manifest differs from recorded pilot.")
-    result = asyncio.run(run(args.output, recorded["rounds"] if recorded else None))
+    result = asyncio.run(run(args.output, recorded["rounds"] if recorded else None,
+                             args.cases, recorded["max_rounds"] if recorded else args.rounds))
     if recorded:
         for old, new in zip(recorded["tasks"], result["tasks"], strict=True):
             for key in ("case_id", "reference_sha256", "reference_metrics",

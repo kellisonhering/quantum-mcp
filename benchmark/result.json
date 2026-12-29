@@ -1,0 +1,2752 @@
+{
+  "protocol": "Blinded reference-only AI-agent pilot via human/agent relay to real MCP stdio",
+  "agent": "Independent ChatGPT agent (model not independently disclosed)",
+  "cases_sha256": "c38bab5be1047d351358d9c6abd26fc8f194532129489ff1824cb306ec0a1c9d",
+  "max_rounds": 1,
+  "baseline_hidden_during_attempts": true,
+  "no_hardware": true,
+  "rounds": [
+    {
+      "round": 1,
+      "submitted_candidates": {
+        "benchmark-01": [
+          {
+            "gate": "s",
+            "qubits": [
+              1
+            ]
+          },
+          {
+            "gate": "h",
+            "qubits": [
+              2
+            ]
+          }
+        ],
+        "benchmark-02": [
+          {
+            "gate": "u",
+            "qubits": [
+              0
+            ],
+            "params": [
+              3.141592653589793,
+              0.7853981633974483,
+              3.141592653589793
+            ]
+          },
+          {
+            "gate": "cx",
+            "qubits": [
+              2,
+              3
+            ]
+          },
+          {
+            "gate": "tdg",
+            "qubits": [
+              3
+            ]
+          },
+          {
+            "gate": "cx",
+            "qubits": [
+              0,
+              1
+            ]
+          },
+          {
+            "gate": "cx",
+            "qubits": [
+              0,
+              3
+            ]
+          }
+        ],
+        "benchmark-03": [
+          {
+            "gate": "cx",
+            "qubits": [
+              1,
+              3
+            ]
+          },
+          {
+            "gate": "x",
+            "qubits": [
+              0
+            ]
+          },
+          {
+            "gate": "x",
+            "qubits": [
+              2
+            ]
+          },
+          {
+            "gate": "cx",
+            "qubits": [
+              4,
+              1
+            ]
+          },
+          {
+            "gate": "z",
+            "qubits": [
+              1
+            ]
+          }
+        ],
+        "benchmark-04": [
+          {
+            "gate": "cx",
+            "qubits": [
+              1,
+              2
+            ]
+          },
+          {
+            "gate": "t",
+            "qubits": [
+              1
+            ]
+          },
+          {
+            "gate": "u",
+            "qubits": [
+              2
+            ],
+            "params": [
+              1.5707963267948966,
+              3.141592653589793,
+              1.5707963267948966
+            ]
+          },
+          {
+            "gate": "z",
+            "qubits": [
+              0
+            ]
+          }
+        ],
+        "benchmark-05": [
+          {
+            "gate": "cx",
+            "qubits": [
+              0,
+              1
+            ]
+          },
+          {
+            "gate": "s",
+            "qubits": [
+              2
+            ]
+          }
+        ],
+        "benchmark-06": [
+          {
+            "gate": "h",
+            "qubits": [
+              2
+            ]
+          },
+          {
+            "gate": "sdg",
+            "qubits": [
+              0
+            ]
+          },
+          {
+            "gate": "cx",
+            "qubits": [
+              0,
+              2
+            ]
+          },
+          {
+            "gate": "u",
+            "qubits": [
+              2
+            ],
+            "params": [
+              1.5707963267948966,
+              1.5707963267948966,
+              3.141592653589793
+            ]
+          }
+        ],
+        "benchmark-07": [
+          {
+            "gate": "cx",
+            "qubits": [
+              1,
+              2
+            ]
+          },
+          {
+            "gate": "t",
+            "qubits": [
+              1
+            ]
+          }
+        ],
+        "benchmark-08": [
+          {
+            "gate": "x",
+            "qubits": [
+              0
+            ]
+          }
+        ],
+        "benchmark-09": [
+          {
+            "gate": "cx",
+            "qubits": [
+              1,
+              3
+            ]
+          },
+          {
+            "gate": "z",
+            "qubits": [
+              3
+            ]
+          },
+          {
+            "gate": "z",
+            "qubits": [
+              0
+            ]
+          },
+          {
+            "gate": "t",
+            "qubits": [
+              4
+            ]
+          }
+        ],
+        "benchmark-10": [
+          {
+            "gate": "cx",
+            "qubits": [
+              0,
+              1
+            ]
+          },
+          {
+            "gate": "u",
+            "qubits": [
+              0
+            ],
+            "params": [
+              3.141592653589793,
+              1.5707963267948966,
+              3.141592653589793
+            ]
+          },
+          {
+            "gate": "u",
+            "qubits": [
+              1
+            ],
+            "params": [
+              1.5707963267948966,
+              0,
+              -0.7853981633974483
+            ]
+          },
+          {
+            "gate": "u",
+            "qubits": [
+              2
+            ],
+            "params": [
+              1.5707963267948966,
+              0,
+              4.71238898038469
+            ]
+          }
+        ],
+        "benchmark-11": [
+          {
+            "gate": "u",
+            "qubits": [
+              2
+            ],
+            "params": [
+              3.141592653589793,
+              0,
+              2.356194490192345
+            ]
+          },
+          {
+            "gate": "h",
+            "qubits": [
+              1
+            ]
+          },
+          {
+            "gate": "cx",
+            "qubits": [
+              2,
+              0
+            ]
+          },
+          {
+            "gate": "h",
+            "qubits": [
+              0
+            ]
+          },
+          {
+            "gate": "cx",
+            "qubits": [
+              1,
+              2
+            ]
+          }
+        ],
+        "benchmark-12": [
+          {
+            "gate": "cx",
+            "qubits": [
+              4,
+              1
+            ]
+          },
+          {
+            "gate": "u",
+            "qubits": [
+              4
+            ],
+            "params": [
+              3.141592653589793,
+              -0.7853981633974483,
+              0
+            ]
+          },
+          {
+            "gate": "t",
+            "qubits": [
+              1
+            ]
+          },
+          {
+            "gate": "cx",
+            "qubits": [
+              4,
+              2
+            ]
+          },
+          {
+            "gate": "u",
+            "qubits": [
+              0
+            ],
+            "params": [
+              1.5707963267948966,
+              3.141592653589793,
+              3.141592653589793
+            ]
+          },
+          {
+            "gate": "y",
+            "qubits": [
+              3
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "benchmark-01": {
+          "accepted": true,
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 1.120929605484032e-16,
+            "process_fidelity": 0.9999999999999996,
+            "absolute_tolerance": 1e-09
+          },
+          "metrics": {
+            "cx_count": 0,
+            "depth": 1,
+            "gate_count": 2
+          },
+          "updated_best": true,
+          "best_metrics": {
+            "cx_count": 0,
+            "depth": 1,
+            "gate_count": 2
+          }
+        },
+        "benchmark-02": {
+          "accepted": true,
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 3.510833468576701e-16,
+            "process_fidelity": 0.9999999999999993,
+            "absolute_tolerance": 1e-09
+          },
+          "metrics": {
+            "cx_count": 3,
+            "depth": 3,
+            "gate_count": 5
+          },
+          "updated_best": true,
+          "best_metrics": {
+            "cx_count": 3,
+            "depth": 3,
+            "gate_count": 5
+          }
+        },
+        "benchmark-03": {
+          "accepted": true,
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 2.2208848350795904e-16,
+            "process_fidelity": 0.9999999999999998,
+            "absolute_tolerance": 1e-09
+          },
+          "metrics": {
+            "cx_count": 2,
+            "depth": 3,
+            "gate_count": 5
+          },
+          "updated_best": true,
+          "best_metrics": {
+            "cx_count": 2,
+            "depth": 3,
+            "gate_count": 5
+          }
+        },
+        "benchmark-04": {
+          "accepted": true,
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 1.7554167342883506e-16,
+            "process_fidelity": 0.9999999999999996,
+            "absolute_tolerance": 1e-09
+          },
+          "metrics": {
+            "cx_count": 1,
+            "depth": 2,
+            "gate_count": 4
+          },
+          "updated_best": true,
+          "best_metrics": {
+            "cx_count": 1,
+            "depth": 2,
+            "gate_count": 4
+          }
+        },
+        "benchmark-05": {
+          "accepted": true,
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 3.420514823502845e-16,
+            "process_fidelity": 0.9999999999999991,
+            "absolute_tolerance": 1e-09
+          },
+          "metrics": {
+            "cx_count": 1,
+            "depth": 1,
+            "gate_count": 2
+          },
+          "updated_best": true,
+          "best_metrics": {
+            "cx_count": 1,
+            "depth": 1,
+            "gate_count": 2
+          }
+        },
+        "benchmark-06": {
+          "accepted": true,
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 2.6773726504763664e-16,
+            "process_fidelity": 0.9999999999999998,
+            "absolute_tolerance": 1e-09
+          },
+          "metrics": {
+            "cx_count": 1,
+            "depth": 3,
+            "gate_count": 4
+          },
+          "updated_best": true,
+          "best_metrics": {
+            "cx_count": 1,
+            "depth": 3,
+            "gate_count": 4
+          }
+        },
+        "benchmark-07": {
+          "accepted": true,
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 2.220446049250313e-16,
+            "process_fidelity": 0.9999999999999993,
+            "absolute_tolerance": 1e-09
+          },
+          "metrics": {
+            "cx_count": 1,
+            "depth": 2,
+            "gate_count": 2
+          },
+          "updated_best": true,
+          "best_metrics": {
+            "cx_count": 1,
+            "depth": 2,
+            "gate_count": 2
+          }
+        },
+        "benchmark-08": {
+          "accepted": true,
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 2.2208848350795904e-16,
+            "process_fidelity": 0.9999999999999996,
+            "absolute_tolerance": 1e-09
+          },
+          "metrics": {
+            "cx_count": 0,
+            "depth": 1,
+            "gate_count": 1
+          },
+          "updated_best": true,
+          "best_metrics": {
+            "cx_count": 0,
+            "depth": 1,
+            "gate_count": 1
+          }
+        },
+        "benchmark-09": {
+          "accepted": true,
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 2.604358050342736e-16,
+            "process_fidelity": 0.9999999999999991,
+            "absolute_tolerance": 1e-09
+          },
+          "metrics": {
+            "cx_count": 1,
+            "depth": 2,
+            "gate_count": 4
+          },
+          "updated_best": true,
+          "best_metrics": {
+            "cx_count": 1,
+            "depth": 2,
+            "gate_count": 4
+          }
+        },
+        "benchmark-10": {
+          "accepted": true,
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 2.9893669801409083e-16,
+            "process_fidelity": 0.9999999999999996,
+            "absolute_tolerance": 1e-09
+          },
+          "metrics": {
+            "cx_count": 1,
+            "depth": 2,
+            "gate_count": 4
+          },
+          "updated_best": true,
+          "best_metrics": {
+            "cx_count": 1,
+            "depth": 2,
+            "gate_count": 4
+          }
+        },
+        "benchmark-11": {
+          "accepted": true,
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 7.850462293418876e-17,
+            "process_fidelity": 0.9999999999999991,
+            "absolute_tolerance": 1e-09
+          },
+          "metrics": {
+            "cx_count": 2,
+            "depth": 3,
+            "gate_count": 5
+          },
+          "updated_best": true,
+          "best_metrics": {
+            "cx_count": 2,
+            "depth": 3,
+            "gate_count": 5
+          }
+        },
+        "benchmark-12": {
+          "accepted": true,
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 2.7755575615628914e-16,
+            "process_fidelity": 0.9999999999999991,
+            "absolute_tolerance": 1e-09
+          },
+          "metrics": {
+            "cx_count": 2,
+            "depth": 3,
+            "gate_count": 6
+          },
+          "updated_best": true,
+          "best_metrics": {
+            "cx_count": 2,
+            "depth": 3,
+            "gate_count": 6
+          }
+        }
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "case_id": "benchmark-01",
+      "challenge_id": "custom",
+      "num_qubits": 3,
+      "reference": [
+        {
+          "gate": "s",
+          "qubits": [
+            1
+          ]
+        },
+        {
+          "gate": "z",
+          "qubits": [
+            2
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            1
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            2
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            1
+          ]
+        },
+        {
+          "gate": "rz",
+          "qubits": [
+            2
+          ],
+          "params": [
+            -0.7853981633974483
+          ]
+        },
+        {
+          "gate": "z",
+          "qubits": [
+            2
+          ]
+        },
+        {
+          "gate": "z",
+          "qubits": [
+            2
+          ]
+        },
+        {
+          "gate": "rz",
+          "qubits": [
+            2
+          ],
+          "params": [
+            0.7853981633974483
+          ]
+        },
+        {
+          "gate": "x",
+          "qubits": [
+            2
+          ]
+        }
+      ],
+      "reference_sha256": "f8b8fc4c10383d7bba3577509f9de9432cecd048f818b4b74cbf683b98e11eab",
+      "reference_metrics": {
+        "cx_count": 2,
+        "depth": 7,
+        "gate_count": 10
+      },
+      "score_order": [
+        "cx_count",
+        "depth",
+        "gate_count"
+      ],
+      "qiskit_baseline": {
+        "method": "Qiskit level 3, u/cx basis, seed 42",
+        "metrics": {
+          "cx_count": 0,
+          "depth": 1,
+          "gate_count": 2
+        },
+        "verification": {
+          "equivalent": true,
+          "max_element_error": 2.6842000756354534e-16,
+          "process_fidelity": 0.9999999999999996,
+          "absolute_tolerance": 1e-09
+        }
+      },
+      "best_candidate": [
+        {
+          "gate": "s",
+          "qubits": [
+            1
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            2
+          ]
+        }
+      ],
+      "best_metrics": {
+        "cx_count": 0,
+        "depth": 1,
+        "gate_count": 2
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "updated_best": true,
+          "candidate": [
+            {
+              "gate": "s",
+              "qubits": [
+                1
+              ]
+            },
+            {
+              "gate": "h",
+              "qubits": [
+                2
+              ]
+            }
+          ],
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 1.120929605484032e-16,
+            "process_fidelity": 0.9999999999999996,
+            "absolute_tolerance": 1e-09
+          },
+          "accepted": true,
+          "metrics": {
+            "cx_count": 0,
+            "depth": 1,
+            "gate_count": 2
+          },
+          "beats_reference": true,
+          "beats_qiskit_baseline": false
+        }
+      ],
+      "remaining_attempts": 11,
+      "verification": "Full unitary up to global phase, absolute tolerance 1e-9.",
+      "scope": "Offline logical circuits; no hardware noise or QPU calls."
+    },
+    {
+      "case_id": "benchmark-02",
+      "challenge_id": "custom",
+      "num_qubits": 4,
+      "reference": [
+        {
+          "gate": "cx",
+          "qubits": [
+            2,
+            3
+          ]
+        },
+        {
+          "gate": "x",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "rz",
+          "qubits": [
+            3
+          ],
+          "params": [
+            -0.7853981633974483
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            2,
+            3
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            2,
+            3
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            3
+          ]
+        },
+        {
+          "gate": "t",
+          "qubits": [
+            1
+          ]
+        },
+        {
+          "gate": "tdg",
+          "qubits": [
+            1
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            1
+          ]
+        },
+        {
+          "gate": "t",
+          "qubits": [
+            0
+          ]
+        }
+      ],
+      "reference_sha256": "a540ea7e7e8fbbf96204c8c0f205f67765bb2b3c60c7f497a2cd6dd77e4dc416",
+      "reference_metrics": {
+        "cx_count": 5,
+        "depth": 7,
+        "gate_count": 10
+      },
+      "score_order": [
+        "cx_count",
+        "depth",
+        "gate_count"
+      ],
+      "qiskit_baseline": {
+        "method": "Qiskit level 3, u/cx basis, seed 42",
+        "metrics": {
+          "cx_count": 3,
+          "depth": 5,
+          "gate_count": 6
+        },
+        "verification": {
+          "equivalent": true,
+          "max_element_error": 3.7238012298709097e-16,
+          "process_fidelity": 0.9999999999999996,
+          "absolute_tolerance": 1e-09
+        }
+      },
+      "best_candidate": [
+        {
+          "gate": "u",
+          "qubits": [
+            0
+          ],
+          "params": [
+            3.141592653589793,
+            0.7853981633974483,
+            3.141592653589793
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            2,
+            3
+          ]
+        },
+        {
+          "gate": "tdg",
+          "qubits": [
+            3
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            1
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            3
+          ]
+        }
+      ],
+      "best_metrics": {
+        "cx_count": 3,
+        "depth": 3,
+        "gate_count": 5
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "updated_best": true,
+          "candidate": [
+            {
+              "gate": "u",
+              "qubits": [
+                0
+              ],
+              "params": [
+                3.141592653589793,
+                0.7853981633974483,
+                3.141592653589793
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                2,
+                3
+              ]
+            },
+            {
+              "gate": "tdg",
+              "qubits": [
+                3
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                0,
+                1
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                0,
+                3
+              ]
+            }
+          ],
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 3.510833468576701e-16,
+            "process_fidelity": 0.9999999999999993,
+            "absolute_tolerance": 1e-09
+          },
+          "accepted": true,
+          "metrics": {
+            "cx_count": 3,
+            "depth": 3,
+            "gate_count": 5
+          },
+          "beats_reference": true,
+          "beats_qiskit_baseline": true
+        }
+      ],
+      "remaining_attempts": 11,
+      "verification": "Full unitary up to global phase, absolute tolerance 1e-9.",
+      "scope": "Offline logical circuits; no hardware noise or QPU calls."
+    },
+    {
+      "case_id": "benchmark-03",
+      "challenge_id": "custom",
+      "num_qubits": 5,
+      "reference": [
+        {
+          "gate": "cx",
+          "qubits": [
+            1,
+            3
+          ]
+        },
+        {
+          "gate": "x",
+          "qubits": [
+            2
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            2
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            2
+          ]
+        },
+        {
+          "gate": "z",
+          "qubits": [
+            1
+          ]
+        },
+        {
+          "gate": "x",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "rz",
+          "qubits": [
+            2
+          ],
+          "params": [
+            0.7853981633974483
+          ]
+        },
+        {
+          "gate": "rz",
+          "qubits": [
+            2
+          ],
+          "params": [
+            -0.7853981633974483
+          ]
+        },
+        {
+          "gate": "z",
+          "qubits": [
+            4
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            4,
+            1
+          ]
+        }
+      ],
+      "reference_sha256": "4084d21a4ca45b9e961633dc2b48da3a4d249ecc448c5a1528cfe07973179569",
+      "reference_metrics": {
+        "cx_count": 2,
+        "depth": 5,
+        "gate_count": 10
+      },
+      "score_order": [
+        "cx_count",
+        "depth",
+        "gate_count"
+      ],
+      "qiskit_baseline": {
+        "method": "Qiskit level 3, u/cx basis, seed 42",
+        "metrics": {
+          "cx_count": 2,
+          "depth": 3,
+          "gate_count": 6
+        },
+        "verification": {
+          "equivalent": true,
+          "max_element_error": 3.3388047832413874e-16,
+          "process_fidelity": 0.9999999999999998,
+          "absolute_tolerance": 1e-09
+        }
+      },
+      "best_candidate": [
+        {
+          "gate": "cx",
+          "qubits": [
+            1,
+            3
+          ]
+        },
+        {
+          "gate": "x",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "x",
+          "qubits": [
+            2
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            4,
+            1
+          ]
+        },
+        {
+          "gate": "z",
+          "qubits": [
+            1
+          ]
+        }
+      ],
+      "best_metrics": {
+        "cx_count": 2,
+        "depth": 3,
+        "gate_count": 5
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "updated_best": true,
+          "candidate": [
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                3
+              ]
+            },
+            {
+              "gate": "x",
+              "qubits": [
+                0
+              ]
+            },
+            {
+              "gate": "x",
+              "qubits": [
+                2
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                4,
+                1
+              ]
+            },
+            {
+              "gate": "z",
+              "qubits": [
+                1
+              ]
+            }
+          ],
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 2.2208848350795904e-16,
+            "process_fidelity": 0.9999999999999998,
+            "absolute_tolerance": 1e-09
+          },
+          "accepted": true,
+          "metrics": {
+            "cx_count": 2,
+            "depth": 3,
+            "gate_count": 5
+          },
+          "beats_reference": true,
+          "beats_qiskit_baseline": true
+        }
+      ],
+      "remaining_attempts": 11,
+      "verification": "Full unitary up to global phase, absolute tolerance 1e-9.",
+      "scope": "Offline logical circuits; no hardware noise or QPU calls."
+    },
+    {
+      "case_id": "benchmark-04",
+      "challenge_id": "custom",
+      "num_qubits": 3,
+      "reference": [
+        {
+          "gate": "z",
+          "qubits": [
+            2
+          ]
+        },
+        {
+          "gate": "z",
+          "qubits": [
+            2
+          ]
+        },
+        {
+          "gate": "t",
+          "qubits": [
+            1
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            1,
+            2
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            1
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            1
+          ]
+        },
+        {
+          "gate": "x",
+          "qubits": [
+            2
+          ]
+        },
+        {
+          "gate": "s",
+          "qubits": [
+            2
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            2
+          ]
+        },
+        {
+          "gate": "z",
+          "qubits": [
+            0
+          ]
+        }
+      ],
+      "reference_sha256": "3cdf375ebc781805b518c992752986c0b13c95f5442efc8a8c245b968bbacecd",
+      "reference_metrics": {
+        "cx_count": 3,
+        "depth": 6,
+        "gate_count": 10
+      },
+      "score_order": [
+        "cx_count",
+        "depth",
+        "gate_count"
+      ],
+      "qiskit_baseline": {
+        "method": "Qiskit level 3, u/cx basis, seed 42",
+        "metrics": {
+          "cx_count": 1,
+          "depth": 3,
+          "gate_count": 4
+        },
+        "verification": {
+          "equivalent": true,
+          "max_element_error": 2.220446049250313e-16,
+          "process_fidelity": 0.9999999999999996,
+          "absolute_tolerance": 1e-09
+        }
+      },
+      "best_candidate": [
+        {
+          "gate": "cx",
+          "qubits": [
+            1,
+            2
+          ]
+        },
+        {
+          "gate": "t",
+          "qubits": [
+            1
+          ]
+        },
+        {
+          "gate": "u",
+          "qubits": [
+            2
+          ],
+          "params": [
+            1.5707963267948966,
+            3.141592653589793,
+            1.5707963267948966
+          ]
+        },
+        {
+          "gate": "z",
+          "qubits": [
+            0
+          ]
+        }
+      ],
+      "best_metrics": {
+        "cx_count": 1,
+        "depth": 2,
+        "gate_count": 4
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "updated_best": true,
+          "candidate": [
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                2
+              ]
+            },
+            {
+              "gate": "t",
+              "qubits": [
+                1
+              ]
+            },
+            {
+              "gate": "u",
+              "qubits": [
+                2
+              ],
+              "params": [
+                1.5707963267948966,
+                3.141592653589793,
+                1.5707963267948966
+              ]
+            },
+            {
+              "gate": "z",
+              "qubits": [
+                0
+              ]
+            }
+          ],
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 1.7554167342883506e-16,
+            "process_fidelity": 0.9999999999999996,
+            "absolute_tolerance": 1e-09
+          },
+          "accepted": true,
+          "metrics": {
+            "cx_count": 1,
+            "depth": 2,
+            "gate_count": 4
+          },
+          "beats_reference": true,
+          "beats_qiskit_baseline": true
+        }
+      ],
+      "remaining_attempts": 11,
+      "verification": "Full unitary up to global phase, absolute tolerance 1e-9.",
+      "scope": "Offline logical circuits; no hardware noise or QPU calls."
+    },
+    {
+      "case_id": "benchmark-05",
+      "challenge_id": "custom",
+      "num_qubits": 4,
+      "reference": [
+        {
+          "gate": "h",
+          "qubits": [
+            1
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            1,
+            0
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            1
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "rz",
+          "qubits": [
+            2
+          ],
+          "params": [
+            0.7853981633974483
+          ]
+        },
+        {
+          "gate": "rz",
+          "qubits": [
+            2
+          ],
+          "params": [
+            0.7853981633974483
+          ]
+        }
+      ],
+      "reference_sha256": "66742f11a9b4aaaf989b8414836f1c78d8f776a677deedbe57c4cc94f7045629",
+      "reference_metrics": {
+        "cx_count": 1,
+        "depth": 3,
+        "gate_count": 7
+      },
+      "score_order": [
+        "cx_count",
+        "depth",
+        "gate_count"
+      ],
+      "qiskit_baseline": {
+        "method": "Qiskit level 3, u/cx basis, seed 42",
+        "metrics": {
+          "cx_count": 1,
+          "depth": 3,
+          "gate_count": 6
+        },
+        "verification": {
+          "equivalent": true,
+          "max_element_error": 4.577566798522237e-16,
+          "process_fidelity": 0.9999999999999993,
+          "absolute_tolerance": 1e-09
+        }
+      },
+      "best_candidate": [
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            1
+          ]
+        },
+        {
+          "gate": "s",
+          "qubits": [
+            2
+          ]
+        }
+      ],
+      "best_metrics": {
+        "cx_count": 1,
+        "depth": 1,
+        "gate_count": 2
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "updated_best": true,
+          "candidate": [
+            {
+              "gate": "cx",
+              "qubits": [
+                0,
+                1
+              ]
+            },
+            {
+              "gate": "s",
+              "qubits": [
+                2
+              ]
+            }
+          ],
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 3.420514823502845e-16,
+            "process_fidelity": 0.9999999999999991,
+            "absolute_tolerance": 1e-09
+          },
+          "accepted": true,
+          "metrics": {
+            "cx_count": 1,
+            "depth": 1,
+            "gate_count": 2
+          },
+          "beats_reference": true,
+          "beats_qiskit_baseline": true
+        }
+      ],
+      "remaining_attempts": 11,
+      "verification": "Full unitary up to global phase, absolute tolerance 1e-9.",
+      "scope": "Offline logical circuits; no hardware noise or QPU calls."
+    },
+    {
+      "case_id": "benchmark-06",
+      "challenge_id": "custom",
+      "num_qubits": 5,
+      "reference": [
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            3
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            2
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            3
+          ]
+        },
+        {
+          "gate": "rz",
+          "qubits": [
+            2
+          ],
+          "params": [
+            1.5707963267948966
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            2
+          ]
+        },
+        {
+          "gate": "z",
+          "qubits": [
+            0
+          ]
+        }
+      ],
+      "reference_sha256": "f60f9fdccbeeb724ae9c61478c42056ec499d20a6924a15821e86daa6de09400",
+      "reference_metrics": {
+        "cx_count": 4,
+        "depth": 5,
+        "gate_count": 6
+      },
+      "score_order": [
+        "cx_count",
+        "depth",
+        "gate_count"
+      ],
+      "qiskit_baseline": {
+        "method": "Qiskit level 3, u/cx basis, seed 42",
+        "metrics": {
+          "cx_count": 1,
+          "depth": 3,
+          "gate_count": 5
+        },
+        "verification": {
+          "equivalent": true,
+          "max_element_error": 4.965068306494546e-16,
+          "process_fidelity": 0.9999999999999998,
+          "absolute_tolerance": 1e-09
+        }
+      },
+      "best_candidate": [
+        {
+          "gate": "h",
+          "qubits": [
+            2
+          ]
+        },
+        {
+          "gate": "sdg",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            2
+          ]
+        },
+        {
+          "gate": "u",
+          "qubits": [
+            2
+          ],
+          "params": [
+            1.5707963267948966,
+            1.5707963267948966,
+            3.141592653589793
+          ]
+        }
+      ],
+      "best_metrics": {
+        "cx_count": 1,
+        "depth": 3,
+        "gate_count": 4
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "updated_best": true,
+          "candidate": [
+            {
+              "gate": "h",
+              "qubits": [
+                2
+              ]
+            },
+            {
+              "gate": "sdg",
+              "qubits": [
+                0
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                0,
+                2
+              ]
+            },
+            {
+              "gate": "u",
+              "qubits": [
+                2
+              ],
+              "params": [
+                1.5707963267948966,
+                1.5707963267948966,
+                3.141592653589793
+              ]
+            }
+          ],
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 2.6773726504763664e-16,
+            "process_fidelity": 0.9999999999999998,
+            "absolute_tolerance": 1e-09
+          },
+          "accepted": true,
+          "metrics": {
+            "cx_count": 1,
+            "depth": 3,
+            "gate_count": 4
+          },
+          "beats_reference": true,
+          "beats_qiskit_baseline": true
+        }
+      ],
+      "remaining_attempts": 11,
+      "verification": "Full unitary up to global phase, absolute tolerance 1e-9.",
+      "scope": "Offline logical circuits; no hardware noise or QPU calls."
+    },
+    {
+      "case_id": "benchmark-07",
+      "challenge_id": "custom",
+      "num_qubits": 3,
+      "reference": [
+        {
+          "gate": "cx",
+          "qubits": [
+            1,
+            0
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            2
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            1,
+            0
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            2
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "t",
+          "qubits": [
+            1
+          ]
+        }
+      ],
+      "reference_sha256": "6a72e2040b686833a51a0130f23dd0bb69e4a67d24911764ddab47bed348627d",
+      "reference_metrics": {
+        "cx_count": 4,
+        "depth": 6,
+        "gate_count": 7
+      },
+      "score_order": [
+        "cx_count",
+        "depth",
+        "gate_count"
+      ],
+      "qiskit_baseline": {
+        "method": "Qiskit level 3, u/cx basis, seed 42",
+        "metrics": {
+          "cx_count": 4,
+          "depth": 4,
+          "gate_count": 5
+        },
+        "verification": {
+          "equivalent": true,
+          "max_element_error": 2.482534153247273e-16,
+          "process_fidelity": 0.9999999999999993,
+          "absolute_tolerance": 1e-09
+        }
+      },
+      "best_candidate": [
+        {
+          "gate": "cx",
+          "qubits": [
+            1,
+            2
+          ]
+        },
+        {
+          "gate": "t",
+          "qubits": [
+            1
+          ]
+        }
+      ],
+      "best_metrics": {
+        "cx_count": 1,
+        "depth": 2,
+        "gate_count": 2
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "updated_best": true,
+          "candidate": [
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                2
+              ]
+            },
+            {
+              "gate": "t",
+              "qubits": [
+                1
+              ]
+            }
+          ],
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 2.220446049250313e-16,
+            "process_fidelity": 0.9999999999999993,
+            "absolute_tolerance": 1e-09
+          },
+          "accepted": true,
+          "metrics": {
+            "cx_count": 1,
+            "depth": 2,
+            "gate_count": 2
+          },
+          "beats_reference": true,
+          "beats_qiskit_baseline": true
+        }
+      ],
+      "remaining_attempts": 11,
+      "verification": "Full unitary up to global phase, absolute tolerance 1e-9.",
+      "scope": "Offline logical circuits; no hardware noise or QPU calls."
+    },
+    {
+      "case_id": "benchmark-08",
+      "challenge_id": "custom",
+      "num_qubits": 4,
+      "reference": [
+        {
+          "gate": "h",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "z",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            2,
+            1
+          ]
+        },
+        {
+          "gate": "rz",
+          "qubits": [
+            2
+          ],
+          "params": [
+            0.7853981633974483
+          ]
+        },
+        {
+          "gate": "rz",
+          "qubits": [
+            2
+          ],
+          "params": [
+            -0.7853981633974483
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            2,
+            1
+          ]
+        }
+      ],
+      "reference_sha256": "14156b7a0d1aa83dc271e3861b0643216019e94d972a118e788a48a3fbac5036",
+      "reference_metrics": {
+        "cx_count": 2,
+        "depth": 4,
+        "gate_count": 7
+      },
+      "score_order": [
+        "cx_count",
+        "depth",
+        "gate_count"
+      ],
+      "qiskit_baseline": {
+        "method": "Qiskit level 3, u/cx basis, seed 42",
+        "metrics": {
+          "cx_count": 0,
+          "depth": 1,
+          "gate_count": 1
+        },
+        "verification": {
+          "equivalent": true,
+          "max_element_error": 3.7841260122363217e-16,
+          "process_fidelity": 0.9999999999999996,
+          "absolute_tolerance": 1e-09
+        }
+      },
+      "best_candidate": [
+        {
+          "gate": "x",
+          "qubits": [
+            0
+          ]
+        }
+      ],
+      "best_metrics": {
+        "cx_count": 0,
+        "depth": 1,
+        "gate_count": 1
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "updated_best": true,
+          "candidate": [
+            {
+              "gate": "x",
+              "qubits": [
+                0
+              ]
+            }
+          ],
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 2.2208848350795904e-16,
+            "process_fidelity": 0.9999999999999996,
+            "absolute_tolerance": 1e-09
+          },
+          "accepted": true,
+          "metrics": {
+            "cx_count": 0,
+            "depth": 1,
+            "gate_count": 1
+          },
+          "beats_reference": true,
+          "beats_qiskit_baseline": false
+        }
+      ],
+      "remaining_attempts": 11,
+      "verification": "Full unitary up to global phase, absolute tolerance 1e-9.",
+      "scope": "Offline logical circuits; no hardware noise or QPU calls."
+    },
+    {
+      "case_id": "benchmark-09",
+      "challenge_id": "custom",
+      "num_qubits": 5,
+      "reference": [
+        {
+          "gate": "cx",
+          "qubits": [
+            1,
+            3
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            1,
+            2
+          ]
+        },
+        {
+          "gate": "rz",
+          "qubits": [
+            3
+          ],
+          "params": [
+            -0.7853981633974483
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            1,
+            2
+          ]
+        },
+        {
+          "gate": "rz",
+          "qubits": [
+            3
+          ],
+          "params": [
+            1.5707963267948966
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            4
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            4
+          ]
+        },
+        {
+          "gate": "z",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "rz",
+          "qubits": [
+            4
+          ],
+          "params": [
+            0.7853981633974483
+          ]
+        },
+        {
+          "gate": "z",
+          "qubits": [
+            3
+          ]
+        },
+        {
+          "gate": "rz",
+          "qubits": [
+            3
+          ],
+          "params": [
+            -0.7853981633974483
+          ]
+        }
+      ],
+      "reference_sha256": "b88aee0f4beda52fd04a2292049f3c8d8d1eb1270879553e29da2ca245c85051",
+      "reference_metrics": {
+        "cx_count": 3,
+        "depth": 5,
+        "gate_count": 11
+      },
+      "score_order": [
+        "cx_count",
+        "depth",
+        "gate_count"
+      ],
+      "qiskit_baseline": {
+        "method": "Qiskit level 3, u/cx basis, seed 42",
+        "metrics": {
+          "cx_count": 1,
+          "depth": 2,
+          "gate_count": 4
+        },
+        "verification": {
+          "equivalent": true,
+          "max_element_error": 4.742874840267547e-16,
+          "process_fidelity": 0.9999999999999993,
+          "absolute_tolerance": 1e-09
+        }
+      },
+      "best_candidate": [
+        {
+          "gate": "cx",
+          "qubits": [
+            1,
+            3
+          ]
+        },
+        {
+          "gate": "z",
+          "qubits": [
+            3
+          ]
+        },
+        {
+          "gate": "z",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "t",
+          "qubits": [
+            4
+          ]
+        }
+      ],
+      "best_metrics": {
+        "cx_count": 1,
+        "depth": 2,
+        "gate_count": 4
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "updated_best": true,
+          "candidate": [
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                3
+              ]
+            },
+            {
+              "gate": "z",
+              "qubits": [
+                3
+              ]
+            },
+            {
+              "gate": "z",
+              "qubits": [
+                0
+              ]
+            },
+            {
+              "gate": "t",
+              "qubits": [
+                4
+              ]
+            }
+          ],
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 2.604358050342736e-16,
+            "process_fidelity": 0.9999999999999991,
+            "absolute_tolerance": 1e-09
+          },
+          "accepted": true,
+          "metrics": {
+            "cx_count": 1,
+            "depth": 2,
+            "gate_count": 4
+          },
+          "beats_reference": true,
+          "beats_qiskit_baseline": false
+        }
+      ],
+      "remaining_attempts": 11,
+      "verification": "Full unitary up to global phase, absolute tolerance 1e-9.",
+      "scope": "Offline logical circuits; no hardware noise or QPU calls."
+    },
+    {
+      "case_id": "benchmark-10",
+      "challenge_id": "custom",
+      "num_qubits": 3,
+      "reference": [
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            1
+          ]
+        },
+        {
+          "gate": "x",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "s",
+          "qubits": [
+            1
+          ]
+        },
+        {
+          "gate": "t",
+          "qubits": [
+            1
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            1
+          ]
+        },
+        {
+          "gate": "t",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "s",
+          "qubits": [
+            2
+          ]
+        },
+        {
+          "gate": "t",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            2
+          ]
+        }
+      ],
+      "reference_sha256": "e542c4b13dab24b35ba812fe9df7c1a5a1200b4faec8a986e4577291f99a2684",
+      "reference_metrics": {
+        "cx_count": 1,
+        "depth": 4,
+        "gate_count": 9
+      },
+      "score_order": [
+        "cx_count",
+        "depth",
+        "gate_count"
+      ],
+      "qiskit_baseline": {
+        "method": "Qiskit level 3, u/cx basis, seed 42",
+        "metrics": {
+          "cx_count": 1,
+          "depth": 2,
+          "gate_count": 4
+        },
+        "verification": {
+          "equivalent": true,
+          "max_element_error": 4.577566798522237e-16,
+          "process_fidelity": 0.9999999999999996,
+          "absolute_tolerance": 1e-09
+        }
+      },
+      "best_candidate": [
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            1
+          ]
+        },
+        {
+          "gate": "u",
+          "qubits": [
+            0
+          ],
+          "params": [
+            3.141592653589793,
+            1.5707963267948966,
+            3.141592653589793
+          ]
+        },
+        {
+          "gate": "u",
+          "qubits": [
+            1
+          ],
+          "params": [
+            1.5707963267948966,
+            0.0,
+            -0.7853981633974483
+          ]
+        },
+        {
+          "gate": "u",
+          "qubits": [
+            2
+          ],
+          "params": [
+            1.5707963267948966,
+            0.0,
+            4.71238898038469
+          ]
+        }
+      ],
+      "best_metrics": {
+        "cx_count": 1,
+        "depth": 2,
+        "gate_count": 4
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "updated_best": true,
+          "candidate": [
+            {
+              "gate": "cx",
+              "qubits": [
+                0,
+                1
+              ]
+            },
+            {
+              "gate": "u",
+              "qubits": [
+                0
+              ],
+              "params": [
+                3.141592653589793,
+                1.5707963267948966,
+                3.141592653589793
+              ]
+            },
+            {
+              "gate": "u",
+              "qubits": [
+                1
+              ],
+              "params": [
+                1.5707963267948966,
+                0.0,
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "u",
+              "qubits": [
+                2
+              ],
+              "params": [
+                1.5707963267948966,
+                0.0,
+                4.71238898038469
+              ]
+            }
+          ],
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 2.9893669801409083e-16,
+            "process_fidelity": 0.9999999999999996,
+            "absolute_tolerance": 1e-09
+          },
+          "accepted": true,
+          "metrics": {
+            "cx_count": 1,
+            "depth": 2,
+            "gate_count": 4
+          },
+          "beats_reference": true,
+          "beats_qiskit_baseline": false
+        }
+      ],
+      "remaining_attempts": 11,
+      "verification": "Full unitary up to global phase, absolute tolerance 1e-9.",
+      "scope": "Offline logical circuits; no hardware noise or QPU calls."
+    },
+    {
+      "case_id": "benchmark-11",
+      "challenge_id": "custom",
+      "num_qubits": 4,
+      "reference": [
+        {
+          "gate": "rz",
+          "qubits": [
+            2
+          ],
+          "params": [
+            -0.7853981633974483
+          ]
+        },
+        {
+          "gate": "x",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "x",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "x",
+          "qubits": [
+            2
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            2,
+            0
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            2
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            0,
+            2
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            1
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            1,
+            2
+          ]
+        }
+      ],
+      "reference_sha256": "9c5160321befaf5f501f26725c490968bd11121663640a0289f64b6f3886633c",
+      "reference_metrics": {
+        "cx_count": 4,
+        "depth": 7,
+        "gate_count": 10
+      },
+      "score_order": [
+        "cx_count",
+        "depth",
+        "gate_count"
+      ],
+      "qiskit_baseline": {
+        "method": "Qiskit level 3, u/cx basis, seed 42",
+        "metrics": {
+          "cx_count": 2,
+          "depth": 3,
+          "gate_count": 5
+        },
+        "verification": {
+          "equivalent": true,
+          "max_element_error": 2.3714374201337736e-16,
+          "process_fidelity": 0.9999999999999991,
+          "absolute_tolerance": 1e-09
+        }
+      },
+      "best_candidate": [
+        {
+          "gate": "u",
+          "qubits": [
+            2
+          ],
+          "params": [
+            3.141592653589793,
+            0.0,
+            2.356194490192345
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            1
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            2,
+            0
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            1,
+            2
+          ]
+        }
+      ],
+      "best_metrics": {
+        "cx_count": 2,
+        "depth": 3,
+        "gate_count": 5
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "updated_best": true,
+          "candidate": [
+            {
+              "gate": "u",
+              "qubits": [
+                2
+              ],
+              "params": [
+                3.141592653589793,
+                0.0,
+                2.356194490192345
+              ]
+            },
+            {
+              "gate": "h",
+              "qubits": [
+                1
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                2,
+                0
+              ]
+            },
+            {
+              "gate": "h",
+              "qubits": [
+                0
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                2
+              ]
+            }
+          ],
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 7.850462293418876e-17,
+            "process_fidelity": 0.9999999999999991,
+            "absolute_tolerance": 1e-09
+          },
+          "accepted": true,
+          "metrics": {
+            "cx_count": 2,
+            "depth": 3,
+            "gate_count": 5
+          },
+          "beats_reference": true,
+          "beats_qiskit_baseline": false
+        }
+      ],
+      "remaining_attempts": 11,
+      "verification": "Full unitary up to global phase, absolute tolerance 1e-9.",
+      "scope": "Offline logical circuits; no hardware noise or QPU calls."
+    },
+    {
+      "case_id": "benchmark-12",
+      "challenge_id": "custom",
+      "num_qubits": 5,
+      "reference": [
+        {
+          "gate": "z",
+          "qubits": [
+            1
+          ]
+        },
+        {
+          "gate": "x",
+          "qubits": [
+            3
+          ]
+        },
+        {
+          "gate": "z",
+          "qubits": [
+            3
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            4,
+            1
+          ]
+        },
+        {
+          "gate": "x",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "h",
+          "qubits": [
+            0
+          ]
+        },
+        {
+          "gate": "x",
+          "qubits": [
+            4
+          ]
+        },
+        {
+          "gate": "rz",
+          "qubits": [
+            4
+          ],
+          "params": [
+            -0.7853981633974483
+          ]
+        },
+        {
+          "gate": "z",
+          "qubits": [
+            1
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            4,
+            2
+          ]
+        },
+        {
+          "gate": "t",
+          "qubits": [
+            1
+          ]
+        }
+      ],
+      "reference_sha256": "3f34ade3772f80327365fbfe67c7be32cd33285563b933fb563c363c20a331ba",
+      "reference_metrics": {
+        "cx_count": 2,
+        "depth": 5,
+        "gate_count": 11
+      },
+      "score_order": [
+        "cx_count",
+        "depth",
+        "gate_count"
+      ],
+      "qiskit_baseline": {
+        "method": "Qiskit level 3, u/cx basis, seed 42",
+        "metrics": {
+          "cx_count": 2,
+          "depth": 4,
+          "gate_count": 7
+        },
+        "verification": {
+          "equivalent": true,
+          "max_element_error": 2.482534153247273e-16,
+          "process_fidelity": 0.9999999999999996,
+          "absolute_tolerance": 1e-09
+        }
+      },
+      "best_candidate": [
+        {
+          "gate": "cx",
+          "qubits": [
+            4,
+            1
+          ]
+        },
+        {
+          "gate": "u",
+          "qubits": [
+            4
+          ],
+          "params": [
+            3.141592653589793,
+            -0.7853981633974483,
+            0.0
+          ]
+        },
+        {
+          "gate": "t",
+          "qubits": [
+            1
+          ]
+        },
+        {
+          "gate": "cx",
+          "qubits": [
+            4,
+            2
+          ]
+        },
+        {
+          "gate": "u",
+          "qubits": [
+            0
+          ],
+          "params": [
+            1.5707963267948966,
+            3.141592653589793,
+            3.141592653589793
+          ]
+        },
+        {
+          "gate": "y",
+          "qubits": [
+            3
+          ]
+        }
+      ],
+      "best_metrics": {
+        "cx_count": 2,
+        "depth": 3,
+        "gate_count": 6
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "updated_best": true,
+          "candidate": [
+            {
+              "gate": "cx",
+              "qubits": [
+                4,
+                1
+              ]
+            },
+            {
+              "gate": "u",
+              "qubits": [
+                4
+              ],
+              "params": [
+                3.141592653589793,
+                -0.7853981633974483,
+                0.0
+              ]
+            },
+            {
+              "gate": "t",
+              "qubits": [
+                1
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                4,
+                2
+              ]
+            },
+            {
+              "gate": "u",
+              "qubits": [
+                0
+              ],
+              "params": [
+                1.5707963267948966,
+                3.141592653589793,
+                3.141592653589793
+              ]
+            },
+            {
+              "gate": "y",
+              "qubits": [
+                3
+              ]
+            }
+          ],
+          "verification": {
+            "equivalent": true,
+            "max_element_error": 2.7755575615628914e-16,
+            "process_fidelity": 0.9999999999999991,
+            "absolute_tolerance": 1e-09
+          },
+          "accepted": true,
+          "metrics": {
+            "cx_count": 2,
+            "depth": 3,
+            "gate_count": 6
+          },
+          "beats_reference": true,
+          "beats_qiskit_baseline": true
+        }
+      ],
+      "remaining_attempts": 11,
+      "verification": "Full unitary up to global phase, absolute tolerance 1e-9.",
+      "scope": "Offline logical circuits; no hardware noise or QPU calls."
+    }
+  ]
+}

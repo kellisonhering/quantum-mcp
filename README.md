@@ -127,6 +127,10 @@ Example agent prompt:
 
 The [December 29 pilot](pilot/README.md) tested a separate AI agent on three new teaching circuits, with the Qiskit baseline withheld during candidate proposals. All three candidates passed the verifier: two matched the seeded Qiskit baseline and one improved on its logical depth and gate count. The recorded candidates and feedback can be replayed through MCP without a model API or quantum hardware. This is a tiny proof-of-workflow pilot, not a general benchmark.
 
+### Expanded blinded benchmark
+
+The [12-case logical circuit pilot](benchmark/README.md) extended the first experiment using a fixed set of three-to-five-qubit references and one proposal per case. All 12 proposals passed the verifier and improved the original circuit. Seven improved on the seeded conventional Qiskit baseline under the fixed objective and five tied it; combined logical gate count was 108 before, 44 for the agent candidates and 55 for the conventional baseline. This is a small, synthetic, one-agent-session comparison, **not** evidence of general optimizer superiority. The whole manifest and candidate record are available for replay.
+
 ## Noise-aware optimization
 
 Shorter does not necessarily mean more reliable. Quantum MCP also exposes fixed synthetic device profiles to the external AI agent: a single-qubit depolarizing parameter and direction-specific two-qubit (CX) parameters. An agent can test whether an equivalent circuit that avoids an unreliable connection is better, even if it uses more gates.
